@@ -30,7 +30,7 @@ Version **2.1.0** (candidate, not published): new `scripts/records-check.mjs`, a
 
 Setup creates `AGENTS.md`, `ROADMAP.md`, `TASK.md`, `ISSUES.md` and `DESIGN.md` in the project, each with one owner role, plus `Library/` when material exists. [Document responsibilities and reading order (Korean)](skills/joeness-setup/references/usage.md#문서-구조와-책임).
 
-After work, the agent reports six fields first (work, updated files, issue, resolution, remaining problems, next work); evidence follows only when needed. [Connect verification results to required outcomes](skills/joeness-setup/references/review-gate.md).
+After work, the agent leads with the conclusion and key points and states what was not verified and what remains. [Connect verification results to required outcomes](skills/joeness-setup/references/review-gate.md).
 
 ## 4. Usage
 
@@ -80,7 +80,7 @@ Each tool works standalone. No automatic execution of other tools or approval on
 
 1. 프로젝트 목표와 완료 조건을 단계별 로드맵으로 정리.
 2. 계획·결과·문제·디자인의 기록 위치와 읽기 우선순위 구분.
-3. 작업 결과를 여섯 항목으로 선요약. 필요한 근거만 후술.
+3. 결론과 핵심을 먼저 요약하고, 검증하지 않은 것과 남은 일을 밝힘.
 
 버전 **2.1.0**(후보, 미게시): ATELIER 사후 분석 결함을 잡는 읽기 전용 기록 점검 `scripts/records-check.mjs`(ROADMAP 줄·제목 길이, 낡은 요약, 손으로 고친 리비전 줄, 파일 예산과 무손실 보관, 사용자 거절의 ISSUES 등록, 검증된 스탬프 없는 시각 변경, 오래 열린 항목)와 연결문·템플릿 규칙. 2.0.2: JOEFLOW `approval_status.py` JSON에서 ROADMAP `Product revision / approval:` 줄을 찍는 `scripts/revision-line.mjs` 추가(글만 출력, 붙여 넣기는 에이전트). 2.0.1: 검수 도구 4개가 junction·심볼릭 링크 경로에서 검사 없이 exit 0으로 끝나던 결함 수정, `-Remove`가 빈 스킬 폴더를 지움, `-Check`에 `installedRelease`, 게이트 고정 파일의 줄바꿈 안내, 빠른 시작 보완. 2.0.0은 저장소 정리·보안 검토·한 쪽 빠른 시작. 버전별 내용은 [변경 이력](docs/CHANGELOG.md). 개인 설치·기존 프로젝트 연결 자동 갱신 없음.
 
@@ -98,7 +98,7 @@ Each tool works standalone. No automatic execution of other tools or approval on
 
 셋업은 프로젝트에 `AGENTS.md`·`ROADMAP.md`·`TASK.md`·`ISSUES.md`·`DESIGN.md`를 담당 하나씩 두고, 자료가 생기면 `Library/`를 만든다. [문서별 책임·읽는 순서](skills/joeness-setup/references/usage.md#문서-구조와-책임).
 
-작업 뒤 에이전트는 작업·업데이트 파일·이슈·해결·남은 문제·다음 작업 여섯 항목으로 먼저 보고하고, 근거는 필요할 때만 덧붙인다. [필요한 항목에 검증 결과 연결](skills/joeness-setup/references/review-gate.md).
+작업 뒤 에이전트는 결론과 핵심을 먼저 요약하고, 검증하지 않은 것과 남은 일을 밝힌다. [필요한 항목에 검증 결과 연결](skills/joeness-setup/references/review-gate.md).
 
 ## 4. 사용 방법
 

@@ -46,7 +46,7 @@ Adapt paths and agreed scope before applying this body.
   copy text that another record or an earlier entry already holds.
   When the user rejects or corrects delivered work, write `User verdict: rejected|corrected — "<their
   words>"` in this turn's new TASK entry and add one row to ISSUES `## User rejections and corrections`.
-  A suspected rejection in a past entry goes under 남은 문제 only; do not edit past entries unless the user asks.
+  A suspected rejection in a past entry is reported as remaining work only; do not edit past entries unless the user asks.
   Budgets: ROADMAP 20KB, ISSUES 20KB, TASK 40KB, DESIGN 80KB. While a file is over, offer once per session
   to move closed history to <name>-archive.md (anchors kept, every link repointed, including heading links);
   after that, do not mention it again in that session, not even as a reminder; move only after the user
@@ -74,7 +74,6 @@ Adapt paths and agreed scope before applying this body.
 - Reuse proof; re-check after a change or failure. A change re-measures every rule and
   target the changed files affect, not only the one being fixed. Not found ≠ never checked. If a
   source or write fails, say so and continue other independent work.
-- After real work, report six bullets: 작업, 업데이트 파일, 이슈, 해결 (verified fix only; a fix marked `changed` goes under 남은 문제),
-  남은 문제 (unresolved or unverified; each item or issue open past 7 days with its age and what it waits
-  for), 다음 작업; "없음" if empty. Add a brief 상세 보고
-  only if needed. Simple questions: just answer.
+- Reports lead with the conclusion and key points; state what was not verified and what remains (a fix
+  marked `changed` is remaining, not resolved; an item or issue open past 7 days, with its age). Simple
+  questions: just answer.

@@ -194,7 +194,7 @@ test('connection body, SKILL and templates carry the 2.1.0 record rules',()=>{
   const skill=read('SKILL.md');
   assert.doesNotMatch(skill,/No fixed length cap/);
   for(const term of ['## Record health check','records-check.md','--complete <item>','User rejections and corrections','`since YYYY-MM-DD`'])assert.ok(skill.includes(term),term);
-  assert.match(body,/A suspected rejection in a past entry goes under 남은 문제 only; do not edit past entries unless the user asks\./);
+  assert.match(body,/A suspected rejection in a past entry is reported as remaining work only; do not edit past entries unless the user asks\./);
   assert.match(skill,/past entries are not edited unless the user asks/);
   assert.match(read('assets/ISSUES.md'),/^## User rejections and corrections$/m);
   assert.match(read('assets/ROADMAP.md'),/Line limits: each line or table cell at most 600 characters and 3 links/);

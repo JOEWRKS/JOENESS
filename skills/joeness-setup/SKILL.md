@@ -75,7 +75,7 @@ automatically create an EVALUATION.md, criteria file or report for each role.
 Show:
 - Actual files/sections to retain, create, transfer or mark superseded.
 - A short AGENTS connection: exact owners, task-based reads/updates, concise
-  records, stage-completion gate and six-field report meanings below.
+  records, stage-completion gate and the report principle below.
 - Routine factual recording scope and preserved code/Product/approval boundaries.
 - Unknown goals/criteria and any ownership conflict that prevents complete setup.
 - When adding or replacing a body: outside-block AGENTS rules that would conflict
@@ -212,7 +212,7 @@ a complete fix. When the user rejects or corrects delivered work, this turn's ne
 says `User verdict: rejected|corrected — "<words>"` and ISSUES gets one row under
 `## User rejections and corrections` (date, what, words, pattern, TASK link,
 follow-up); a pattern that recurs is proposed as a rule or check. A suspected rejection in a
-past entry is reported under 남은 문제 only; past entries are not edited unless the user asks. On verified closure, leave a concise closed status/proof link;
+past entry is reported as remaining work only; past entries are not edited unless the user asks. On verified closure, leave a concise closed status/proof link;
 preserve detailed history in TASK, topic knowledge or retrievable Git.
 A brief roadmap gap linked to ISSUES is not a second detailed issue record.
 If nothing changed, report without appending a repeat verification entry.
@@ -274,14 +274,11 @@ created/changed files, the five roles plus topic Library, recording scope and
 ordinary work/resume/no-record requests. State what remains undecided or
 unverified. Do not present unused templates as files already created.
 
-After substantive work or a human handoff, start with six hyphen bullets in the
-user's language (Korean: 작업, 업데이트 파일, 이슈, 해결, 남은 문제, 다음 작업).
-Use everyday words, noun phrases or short sentences, not paragraphs.
-Name only files actually changed, by purpose; use 없음 for empty fields.
-이슈 = encountered problem; 해결 = verified fix, not a passing check;
-남은 문제 = unresolved/unverified work, including items or issues open past 7 days with their age. A fix marked `changed` in a design results
-list goes under 남은 문제, never 해결. Next work comes from authorized scope
-or ROADMAP. Put IDs, exact paths and necessary evidence after the opening.
+Reports lead with the conclusion and key points, and state what was not verified
+and what remains (Korean: 보고는 결론과 핵심을 먼저 요약한다. 검증하지 않은 것과
+남은 일은 밝힌다.). A fix marked `changed` in a design results list is remaining
+work, not resolved; an item or issue open past 7 days is named with its age.
+Simple questions need no work report.
 
 A JOEDESIGN report ends with a stamp line, `report-check: ok <chars> chars <sha8>`.
 Save the sent report with that line in a file TASK names (e.g.
@@ -300,10 +297,6 @@ unchecked report: the item stays verification pending. Without Node or the scrip
 write "could not verify" and do not declare completion. The stamp shows only that
 the checked text is the saved text in the required form; it does not show that the
 numbers are true, stop a rewrite of both, or grant approval or visual acceptance.
-
-Add 상세 보고 only for a material cause, proof, verification limit, scope or
-acceptance boundary not conveyed above. Keep it brief; no repetition, extra
-rewrite/check pass or invented writes. Simple questions need no work report.
 
 ## Stop recording, detach, uninstall
 

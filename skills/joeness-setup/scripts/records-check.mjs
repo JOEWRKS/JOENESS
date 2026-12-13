@@ -281,7 +281,7 @@ export function check(options){
       const quotes=[...t.body.matchAll(/["“]([^"”]{1,200})["”]/g)].map(m=>m[1]).join(' ');
       const hay=(quotes+' '+t.body).toLowerCase();
       const hit=o.rejectionWords.find(w=>hay.includes(w.toLowerCase()));
-      if(hit)add('warn','rejection-suspected','TASK.md',t.line,`${t.id} looks like a user rejection or correction ("${hit}") but has no User verdict line and no ISSUES rejection row: report it under 남은 문제; do not edit the past entry unless the user asks`);
+      if(hit)add('warn','rejection-suspected','TASK.md',t.line,`${t.id} looks like a user rejection or correction ("${hit}") but has no User verdict line and no ISSUES rejection row: report it as remaining work; do not edit the past entry unless the user asks`);
     }
   }
   const patterns={};
