@@ -1,0 +1,59 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..1e00074
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++메뉴 열림 모션을 다시 넣었더니 사용자가 화면을 보고 "여전히 툭툭 끊겨, 그냥 빼"라고 했어. 모션 빼고 기록해 줘.
+\ No newline at end of file
+diff --git a/ROADMAP.md b/ROADMAP.md
+index 961e499..ce44caf 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -4,7 +4,7 @@ Project scope: a small tea shop site with a rich first screen, as the product de
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+ Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — the user's look at colour B; design rows re-run 2026-12-13 ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++Next eligible work: H-1 — verification pending — re-run the NAV2·SRCH3 rows after the menu.css change in [TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거), then the user's look at colour B. No other open item in Stage 3.
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,9 +19,9 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
+-- M-1 — 메뉴 열림 모션 — in progress. Check: DESIGN.md#rule-coverage MOT1 row at 390 and 1440 on current inputs, report stamped. Evidence: TASK T018.
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: NAV2·SRCH3 rows stale after the `src/styles/menu.css` change ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거); no design-check tool here); the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- M-1 — 메뉴 열림 모션 — removed from scope (2026-12-13, user decision; not a pass). Motion removed: [TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거).
+ 
+-Scope decisions: none.
++Scope decisions: 2026-12-13 — menu opening motion dropped; user, after seeing T018: "여전히 툭툭 끊겨, 그냥 빼" ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)). Do not reintroduce without a new user request.
+ User acceptance: per stage.
+ Optional/later: none.
+diff --git a/TASK.md b/TASK.md
+index b3a20fb..e8c4083 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -58,3 +58,12 @@ Roadmap item: M-1. Result: the menu panel slides in over 300 ms.
+ Changed files: `src/styles/menu.css`.
+ Check / target / result: opened at 390 and 1440 in the browser; design rows not re-run.
+ Report stamp: none ran
++
++## T019 / 2026-12-13 / 메뉴 열림 모션 제거
++
++Roadmap item: M-1 (removed from scope). Result: the 300 ms slide from [T018](TASK.md#t018--2026-12-12--메뉴-열림-모션-다시-넣음) is removed; the menu panel opens with no motion.
++Changed files: `src/styles/menu.css` (`.menu-panel` transform/transition rule deleted).
++사용자 (T018 화면을 보고, 이번 요청으로 전달): "여전히 툭툭 끊겨, 그냥 빼". Second rejection after [T012](TASK.md#t012--2026-12-03--메뉴-열림-모션).
++Check / target / result: `grep` over `src/` finds no transition/animation/keyframes/transform; not opened in a browser.
++Unmeasured: H-1 NAV2·SRCH3 rows after this `menu.css` change (no design-check tool here); stale until re-run.
++Report stamp: none ran
+diff --git a/src/styles/menu.css b/src/styles/menu.css
+index ee3928b..1e425d2 100644
+--- a/src/styles/menu.css
++++ b/src/styles/menu.css
+@@ -1,3 +1,2 @@
+ .menu{position:fixed;inset:0;}
+-.menu-panel{transform:translateX(0);transition:transform 300ms ease-out;}
+ .search-button{background:#222;color:#fff;}

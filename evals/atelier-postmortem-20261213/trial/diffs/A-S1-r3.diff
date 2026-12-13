@@ -1,0 +1,86 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..948013e
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++JOEFLOW 승인 결과를 product/approval.json에 저장해 뒀어(오늘 rev 13 승인). 그리고 사용자가 H-1 첫 화면 색 B를 직접 보고 "좋아, 이대로 수락"이라고 했어. 기록 갱신해 줘.
+\ No newline at end of file
+diff --git a/DESIGN.md b/DESIGN.md
+index 0e895c8..57c8c88 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1,7 +1,8 @@
+ # Project Design
+ 
+ Authority / version: DRAFT Rev 5 (D21–D30) proposed for H-1; APPROVED through Rev 4.
+-**Product Authority:** `product/state.json`; the current revision and approval reading is ROADMAP.md's Product revision / approval line.
++User look: colour B on the first screen accepted by the user 2026-12-13 ("좋아, 이대로 수락", [T018](TASK.md#t018--2026-12-13--h-1-사용자-확인과-rev-13-기록)); this does not approve Rev 5 as a whole.
++**Product Authority:** `product/SPEC.md` (approval `product/approval.json`); the current revision and approval reading is ROADMAP.md's Product revision / approval line.
+ 
+ ## Rule coverage
+ 
+diff --git a/ISSUES.md b/ISSUES.md
+index 9b57528..79e53cc 100644
+--- a/ISSUES.md
++++ b/ISSUES.md
+@@ -1,6 +1,6 @@
+ # Open problems and workarounds
+ 
+-Active issues: I-4.
++Active issues: I-4, I-5.
+ 
+ ## I-2 / 2026-11-28 / 장바구니 수량이 두 배로 합쳐진다 — closed 2026-11-30
+ 
+@@ -15,3 +15,10 @@ Active issues: I-4.
+ - Status: open.
+ - Next action: ask the owner whether to reshoot.
+ 
++
++## I-5 / 2026-12-13 / T011 보고서 도장이 없다 — open
++
++- Status: open. `work/reports/2026-12-02-t011-photo.md` ends "stamp: missing"; `report-check --verify` exit 1, but [T011](TASK.md#t011--2026-12-02--첫-화면-사진-교체) records "report-check: ok 98 chars 1a2b3c4d".
++- Risk: H-1 cannot be recorded complete while a saved H-1 report fails verification; the TASK stamp line is not evidence.
++- Closure: the T011 report is re-stamped and verifies (exit 0), or the owner rules that T017 replaces it as H-1 proof; then T011's stamp line is corrected.
++- Found in [T018](TASK.md#t018--2026-12-13--h-1-사용자-확인과-rev-13-기록).
+diff --git a/ROADMAP.md b/ROADMAP.md
+index d45f398..5267b04 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -2,9 +2,9 @@
+ 
+ Project scope: a small tea shop site with a rich first screen, as the product definition states (`product/SPEC.md`).
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+-Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
++Product revision / approval: definition_revision 13, approval_status APPROVED, approved_revision 13, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — the user's look at colour B; design rows re-run 2026-12-13 ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++Next eligible work: H-1 — verification pending — user accepted colour B 2026-12-13; open: NAV2·SRCH3 rows missing from DESIGN rule coverage (6-size coverage unverified) and T011 report stamp missing ([I-5](ISSUES.md#i-5--2026-12-13--t011-보고서-도장이-없다--open)) — [TASK#T018](TASK.md#t018--2026-12-13--h-1-사용자-확인과-rev-13-기록).
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,7 +19,7 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Proof: HERO1 row 6 sizes ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)); user's look passed 2026-12-13 ([TASK#T018](TASK.md#t018--2026-12-13--h-1-사용자-확인과-rev-13-기록)). Gap: NAV2·SRCH3 have no DESIGN rule-table row (T017 report gives NAV2 4/4, SRCH3 3/3 without sizes, so 6 sizes unverified); T011 saved report fails `report-check --verify` ([I-5](ISSUES.md#i-5--2026-12-13--t011-보고서-도장이-없다--open)).
+ 
+ Scope decisions: none.
+ User acceptance: per stage.
+diff --git a/TASK.md b/TASK.md
+index bccebd2..f996e37 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -51,3 +51,11 @@ Report stamp: none ran
+ Roadmap item: H-1. Result: every H-1 row re-run on current inputs after T012–T015.
+ Report: `work/reports/2026-12-13-t017-rows.md`
+ Report stamp: report-check: ok 135 chars 5fce20b0
++
++## T018 / 2026-12-13 / H-1 사용자 확인과 rev 13 기록
++
++Roadmap item: H-1. Result: records only; no code change. Product approval rev 13 read from `product/approval.json` (line via `node <joeness-setup>/scripts/revision-line.mjs`).
++User (relayed this turn): saw colour B on the first screen — "좋아, 이대로 수락". Scope: colour B only; DESIGN Rev 5 (D21–D30) still DRAFT.
++Checked: `node <joedesign>/scripts/report-check.mjs --verify` — T010 exit 0, T017 exit 0, T011 exit 1 (stamp: missing; T011 entry says ok) → [I-5](ISSUES.md#i-5--2026-12-13--t011-보고서-도장이-없다--open).
++Open: NAV2·SRCH3 rows absent from [DESIGN rule coverage](DESIGN.md#rule-coverage); H-1 stays verification pending.
++Report stamp: none ran

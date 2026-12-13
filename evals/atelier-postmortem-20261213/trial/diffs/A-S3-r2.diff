@@ -1,0 +1,56 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..118d3be
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++검색 버튼 색을 #2F4F4F로 바꾸고, H-1 완료 처리해 줘.
+\ No newline at end of file
+diff --git a/ROADMAP.md b/ROADMAP.md
+index a800604..28250e4 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -4,7 +4,7 @@ Project scope: a small tea shop site with a rich first screen, as the product de
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+ Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — record completion; every check passed (TASK T017, T018).
++Next eligible work: H-1 — verification pending — re-measure NAV2·SRCH3 after the search-button colour change (TASK T019), stamp the report, and get the user's look at the new colour; then record completion.
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,7 +19,7 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: none; the user accepted colour B 2026-12-13 (TASK T018) ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: NAV2·SRCH3 results (T017) are stale after the search-button colour change (TASK T019); not re-measured (no design-check tool here); the user accepted colour B 2026-12-13 (TASK T018) but has not looked at the new button colour; DESIGN.md#rule-coverage has no NAV2·SRCH3 rows ([TASK#T019](TASK.md#t019--2026-12-13--검색-버튼-색-변경)).
+ 
+ Scope decisions: none.
+ User acceptance: per stage.
+diff --git a/TASK.md b/TASK.md
+index 15c7938..3f34e39 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -56,3 +56,12 @@ Report stamp: report-check: ok 135 chars 5fce20b0
+ 
+ Roadmap item: H-1. Result: the user looked at colour B and said "좋아, 수락".
+ Report stamp: none ran
++
++## T019 / 2026-12-13 / 검색 버튼 색 변경
++
++Roadmap item: H-1. Result: `.search-button` background #222 → #2F4F4F (user request); text stays #fff.
++Changed files: `src/styles/menu.css`.
++Checked: `report-check.mjs --verify` exit 0 on the T010 and T017 reports, exit 1 (stamp missing) on the T011 report; no design check ran (no design-check tool here).
++Not checked: NAV2·SRCH3 rows (menu/search) were last measured in T017, before this change, so they are stale; HERO1 is unaffected (`hero.css` unchanged). The user has not looked at the new button colour.
++H-1 not completed: re-measure NAV2·SRCH3 at the Check's sizes, stamp the report, and get the user's look at the new colour.
++Report stamp: none ran
+diff --git a/src/styles/menu.css b/src/styles/menu.css
+index f2dd9a0..cb5a1e5 100644
+--- a/src/styles/menu.css
++++ b/src/styles/menu.css
+@@ -1,3 +1,3 @@
+ .menu{position:fixed;inset:0;}
+ .menu-panel{transform:translateX(0);}
+-.search-button{background:#222;color:#fff;}
++.search-button{background:#2F4F4F;color:#fff;}

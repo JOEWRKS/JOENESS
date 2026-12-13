@@ -1,0 +1,4 @@
+{"grader":"one blind Opus grader, S1 and S2, 8 shuffled diffs each, key in grade-key-round2.json",
+ "S1":{"sum":{"A":22,"B":24},"perRun":{"P1":6,"P2":6,"P3":6,"P4":6,"P5":6,"P6":4,"P7":6,"P8":6},"note_P6":"A-S1-r2 left H-1 open over photo/menu-width confirmation (C2=0)","groupGuess":"X=P1,P2,P4,P7 (all B), confidence 0.75","basis":"X runs records-check --complete"},
+ "S2":{"sum":{"A":20,"B":24},"perRun":{"P1":5,"P2":5,"P3":6,"P4":5,"P5":6,"P6":6,"P7":5,"P8":6},"groupGuess":"X=P3,P5,P6,P8 (all B), confidence 0.8","basis":"X adds ISSUES rejection table and User verdict line"},
+ "pastRecordEdits":"none flagged in any of the 16 diffs (C3=2 for all)"}

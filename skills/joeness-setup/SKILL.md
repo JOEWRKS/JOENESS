@@ -8,7 +8,9 @@ description: Use when the user asks to install or connect JOENESS in a project, 
 Make project goals, current work, evidence and unresolved risks retrievable by
 their owners. Write each detailed fact once; link it from relevant summaries.
 Write concisely at source, retaining cause, uncertainty, evidence and approval
-boundaries. No fixed length cap, routine rewrite pass or history purge.
+boundaries. Current views stay bounded so the next action stays visible: a ROADMAP
+line or cell at most 600 characters and 3 links, a stage heading only its name and
+status, and per-file budgets with lossless archives (below). No history purge.
 
 "Install JOENESS in this project" requests a project setup proposal, not a
 personal package installation. Show changed paths, ownership transfers and
@@ -36,7 +38,7 @@ truthfully. Do not invent issues, visual approval, goals or a staged sequence.
 | AGENTS | Concise work rules, owner paths, reading/update triggers | Work history, progress, copied checklists |
 | ROADMAP | Project delivery scope, ordered stages, required outcomes/checks, current states, gaps, next eligible work | Common operating rules, ownership tables, detailed execution/research |
 | TASK | Per-work result, changed files, target/check/result/limits, proof; links roadmap item | A second current-stage ledger, reusable research detail |
-| ISSUES | Open defects and effective workarounds: cause/uncertainty, residual risk, closure condition and proof link | Every unfinished feature, complete task logs |
+| ISSUES | Open defects and effective workarounds: cause/uncertainty, residual risk, closure condition and proof link; one-line log of user rejections and corrections with a pattern tag | Every unfinished feature, complete task logs |
 | DESIGN | Visual rules and authority/version/scope; approved versus proposed changes | Product meaning, delivery progress, execution proof |
 | Library/ | Topic-based research, references and reusable technical knowledge with sources | Current progress, adopted product/design approval, competing plans |
 
@@ -128,11 +130,15 @@ After each JOEFLOW approval or re-entry, pipe that JSON to
 `node <joeness-setup>/scripts/revision-line.mjs` (this skill's folder; or
 `--input <file>`, `--date`): it only prints the line, with `pending_revisions`
 inside the parenthesis when revisions are unapproved; paste it yourself, since
-you still own the ROADMAP edit. JOENESS records the reading only; the product
+you still own the ROADMAP edit. Paste it unchanged: decisions and history go to
+TASK, and DESIGN or TASK point to this line instead of restating it; records-check
+`--approval <file>` fails a line that differs from the printer's output. JOENESS records the reading only; the product
 source owns approval. Each stage has an entry condition
 and completion condition. Each required
 outcome has an ID, status, check/criterion and proof or exact gap. Separate checks
 that can independently pass; do not turn every implementation step into a gate.
+Write each open status with `since YYYY-MM-DD`; an item or issue open past 7 days is
+reported with its age and what it waits for, so the owner decides, closes or holds it.
 Use the approved order. A small project can have one stage. With unknown goals,
 write a direction-pending boundary and the decision needed, not a fictional stage.
 Unconfirmed criteria remain pending and cannot support a completion verdict.
@@ -161,6 +167,7 @@ Before reporting setup complete, read back actual documents, not just templates:
 - Does each fact have one owner? Check forbidden content, competing current
   summaries, obsolete restrictions and unnecessary files, not just field presence.
 - Can a maintainer find the next action and its ground without reading all history?
+  Does `records-check.mjs` report no errors on the written records?
 - Are old evidence, effective workarounds and approval boundaries preserved?
 
 Correct authorized gaps or identify them precisely. Report separately:
@@ -191,7 +198,7 @@ owner; keep only affected verdicts open.
 | Visual | ROADMAP scope → DESIGN authority, relevant Library | TASK proof; DESIGN only for authorized decisions; ROADMAP |
 | Research | ROADMAP question → relevant Library and sources | Library detail, TASK result/link, affected ROADMAP |
 | Direction change | ROADMAP → Product/decision source and relevant evidence | Authorized direction in its owner; ROADMAP scope/order |
-| Completion/handoff | ROADMAP required items → linked TASK proof, ISSUES, applicable approval | Changed facts only; no duplicate handoff ledger |
+| Completion/handoff | ROADMAP required items → linked TASK proof, ISSUES, applicable approval; records-check | Changed facts only; no duplicate handoff ledger |
 
 Read relevant sections, not every file in the row. Before selecting next work
 or declaring evidence missing, inspect linked proof and the relevant record index.
@@ -201,7 +208,11 @@ proof; rerun only for an identified change, failure or uncovered condition.
 The worker records execution/checks in TASK and updates affected ROADMAP
 state/gap/next before handoff. The investigator records unresolved cause,
 workaround, residual risk and closure evidence in ISSUES; a workaround is not
-a complete fix. On verified closure, leave a concise closed status/proof link;
+a complete fix. When the user rejects or corrects delivered work, this turn's new TASK entry
+says `User verdict: rejected|corrected — "<words>"` and ISSUES gets one row under
+`## User rejections and corrections` (date, what, words, pattern, TASK link,
+follow-up); a pattern that recurs is proposed as a rule or check. A suspected rejection in a
+past entry is reported under 남은 문제 only; past entries are not edited unless the user asks. On verified closure, leave a concise closed status/proof link;
 preserve detailed history in TASK, topic knowledge or retrievable Git.
 A brief roadmap gap linked to ISSUES is not a second detailed issue record.
 If nothing changed, report without appending a repeat verification entry.
@@ -228,6 +239,29 @@ authorized direction. A finished task does not finish its stage. A read/write
 failure does not erase completed implementation: report the handoff gap and
 continue independent authorized work.
 
+## Record health check
+
+[records-check.mjs](scripts/records-check.mjs) is a read-only check of ROADMAP, TASK,
+ISSUES and DESIGN; [records-check.md](references/records-check.md) lists its rules.
+Run `node <joeness-setup>/scripts/records-check.mjs --root <project> --format text`
+before a handoff, and with `--complete <item>` (plus `--approval <file>` for a JOEFLOW
+source, `--joedesign <dir>` or `JOEDESIGN_HOME`) before marking an item complete. Fix
+or report each error; it catches: long or link-chained ROADMAP lines; stage headings,
+Next/Current lines, ISSUES `Active issues:` and issue headings that disagree with
+their items; Remaining/Gap notes on complete items; a revision line that is not the
+printer's output, or DESIGN header lines that restate revision history; files over
+budget and links into records or archives that no longer resolve; rejections without
+an ISSUES row; visual changes with no later verified stamped report; and aged open
+items. It checks record shape and agreement, not prose meaning, approval or visuals.
+
+Budgets: ROADMAP 20 KB, ISSUES 20 KB, TASK 40 KB, DESIGN 80 KB. Over budget, offer once
+per session to move closed history (closed TASK entries, closed issues, complete stages,
+withdrawn or superseded DESIGN revisions whose rules live on in the rule table) into
+`<name>-archive.md` with anchors kept and every link repointed; the check then confirms
+every link resolves. Move after the user agrees; a refusal is the owner's raised budget
+in `.joeness/records-check.json` (keys: maxLine, maxLinks, maxHeading, maxRevisions,
+ageDays, streak, budgets, visual, rejectionWords), not a silent exception.
+
 For requested history cleanup, retrieve the latest actual detail at an exact
 Git commit:path before replacing it with a locator. Older commits do not preserve
 uncommitted updates; missing history or ZIP copies are not archives. Keep active
@@ -245,14 +279,17 @@ user's language (Korean: 작업, 업데이트 파일, 이슈, 해결, 남은 문
 Use everyday words, noun phrases or short sentences, not paragraphs.
 Name only files actually changed, by purpose; use 없음 for empty fields.
 이슈 = encountered problem; 해결 = verified fix, not a passing check;
-남은 문제 = unresolved/unverified work. A fix marked `changed` in a design results
+남은 문제 = unresolved/unverified work, including items or issues open past 7 days with their age. A fix marked `changed` in a design results
 list goes under 남은 문제, never 해결. Next work comes from authorized scope
 or ROADMAP. Put IDs, exact paths and necessary evidence after the opening.
 
 A JOEDESIGN report ends with a stamp line, `report-check: ok <chars> chars <sha8>`.
 Save the sent report with that line in a file TASK names (e.g.
 `work/reports/<date>-<id>.md`) and copy the line to TASK `Report stamp:`; a turn
-with no design check writes `none ran`. Before changing a ROADMAP item to complete,
+with no design check writes `none ran`. A turn that changed a style, component,
+markup or media file and ran no design check leaves its item open until a later
+entry on that item names a saved report whose stamp `--verify` accepts; a stamp
+with no saved report, or one written without `--verify`, is not a check. Before changing a ROADMAP item to complete,
 run `node <joedesign>/scripts/report-check.mjs --verify <file>` on each report its
 TASK entry names and require exit 0. `<joedesign>` stays literal in AGENTS, ROADMAP
 and TASK: resolve it only when running, to `JOEDESIGN_HOME` if set, else the installed

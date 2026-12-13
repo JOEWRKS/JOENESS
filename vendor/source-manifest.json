@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "release": {
     "name": "JOENESS",
-    "version": "2.0.2",
+    "version": "2.1.0",
     "entrypoint": "JOENESS.ps1"
   },
   "target": {
@@ -17,7 +17,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "82cdd810be7e7f4beca08402fa101a9920eddfea50d325061c01e31da2484358"
+          "sha256": "9fcb11bead64325c759741b4a1501e2d727bb4bc2c31d040cdd346b40ae03e39"
         },
         {
           "path": "agents/openai.yaml",
@@ -25,27 +25,27 @@
         },
         {
           "path": "assets/AGENTS.md",
-          "sha256": "5abed9212105d9ec90ad0c487c007473f51c8abdac4ce0232722fab379a2bc77"
+          "sha256": "f33b1a4974b8011f5e5a82420cfddd03bda7a3d5859971ca4795fa7e202eefeb"
         },
         {
           "path": "assets/DESIGN.md",
-          "sha256": "e6f92288a4fc39d179da17cac1e0496a3fb51b5754e2e30b64b4bee89cbdd379"
+          "sha256": "c1cddb2a7f72641ab783b4ce3b4c85144434bf5b33f673914c9e753e66f2dbb8"
         },
         {
           "path": "assets/ISSUES.md",
-          "sha256": "44b5e1f7eea61716bdfa3b364b7eca9ffe60bc9c29f6e31b3a9bf753de6b8635"
+          "sha256": "2b947f9b40f0725f05336054b229932309d45f2787389533206e345ed2f91cb1"
         },
         {
           "path": "assets/ROADMAP.md",
-          "sha256": "b33f07d32b94b761f5523e8d5388987764ec225d423b76a1e19f4fb8cece67ae"
+          "sha256": "455a10c22672297e98a39a761f6fecce24c8ba84deb36696cb01ebeaf868e039"
         },
         {
           "path": "assets/TASK.md",
-          "sha256": "9f1d2951bbf6934434089a431ad275adabe95a47acd747f166364b309a59a3c6"
+          "sha256": "9a3c62bfaa5b18bd32f891ef408f1b628209c6f29df111960d69df80a37d5eed"
         },
         {
           "path": "references/usage.md",
-          "sha256": "bb1d83b776b3775723dffb9ac16863cbe7967caa2b2b9c191a34fa1af4f49f48"
+          "sha256": "4247b075531ae0821b6cdbd528e7e57b0b5200fdffe020a349b60317cb2cb7b9"
         },
         {
           "path": "scripts/project-setup.ps1",
@@ -94,6 +94,14 @@
         {
           "path": "scripts/revision-line.mjs",
           "sha256": "03c1f4c1e25ad4440523adb1c1764cad238de2e590051fe8299fbe5344c9b9c0"
+        },
+        {
+          "path": "references/records-check.md",
+          "sha256": "ffffbfa2cff81adbc41ea13b0c0a8fe40ea2727ac1bea45527726174a230a87a"
+        },
+        {
+          "path": "scripts/records-check.mjs",
+          "sha256": "75b67e6a93fd354e7ffd0200c9dde1de4eb2ed14618d6c6e404f1ffca3fff945"
         }
       ]
     }

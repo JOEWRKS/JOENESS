@@ -18,7 +18,9 @@ Adapt paths and agreed scope before applying this body.
   what the check did not measure is unverified, not passed, and the record names it.
   Before an item with a saved JOEDESIGN report becomes complete, run
   `node <joedesign>/scripts/report-check.mjs --verify <file>` and require exit 0; a missing or mismatched
-  stamp, or no Node or script, keeps it verification pending and the record says so.
+  stamp, or no Node or script, keeps it verification pending and the record says so. A change to a style,
+  component, markup or media file keeps its item open until a later TASK entry on that item names a saved
+  report whose stamp `--verify` accepts; `none ran` fits only entries that change no visual file.
   Keep `<joedesign>` literal here and in records; at run time it is this machine's JOEDESIGN
   skill folder (`JOEDESIGN_HOME` if set, else the installed joedesign skill). Never commit an absolute path.
   Where JOEDESIGN's DESIGN template is already used, its Rule Coverage table is the DESIGN rule
@@ -32,13 +34,26 @@ Adapt paths and agreed scope before applying this body.
   Each new piece of work gets its own dated TASK entry; never append it under an unrelated entry.
   Copy a design report's stamp line to TASK `Report stamp:` (`none ran` if no design check), and write a
   design rule's ROADMAP Check as rows of the DESIGN rule table, not a script name; technical checks apart.
-  When an item's status changes, rewrite ROADMAP's current/next lines so they match every
-  open item; never just prepend or append to them.
+  When an item's or issue's status changes, rewrite every line that restates it so all match: Current
+  stage, Next eligible work, its stage heading, ISSUES `Active issues:` and the issue's own heading and
+  Status line; drop Remaining/Gap notes from an item that is complete. Never just prepend or append.
+  ROADMAP lines stay short: a prose line or table cell at most 600 characters and 3 links, a stage heading
+  only its name and status. Write the item, its status (`since YYYY-MM-DD` when open), the next step and
+  the latest TASK link; the detail stays in TASK. Paste the Product revision / approval line exactly as
+  `node <joeness-setup>/scripts/revision-line.mjs` prints it; DESIGN and TASK point to that line instead
+  of restating revision or approval history.
   Keep each new TASK entry to about 10 lines: what changed, what was checked, and links; never
   copy text that another record or an earlier entry already holds.
-  While TASK is over about 40KB, offer once per session to move closed entries to TASK-archive.md
-  (anchors kept, every link repointed, including heading links); after that, do not mention it again
-  in that session, not even as a reminder; move them only after the user agrees.
+  When the user rejects or corrects delivered work, write `User verdict: rejected|corrected — "<their
+  words>"` in this turn's new TASK entry and add one row to ISSUES `## User rejections and corrections`.
+  A suspected rejection in a past entry goes under 남은 문제 only; do not edit past entries unless the user asks.
+  Budgets: ROADMAP 20KB, ISSUES 20KB, TASK 40KB, DESIGN 80KB. While a file is over, offer once per session
+  to move closed history to <name>-archive.md (anchors kept, every link repointed, including heading links);
+  after that, do not mention it again in that session, not even as a reminder; move only after the user
+  agrees, and record a refusal as the owner's raised budget in `.joeness/records-check.json`.
+  Before a handoff and before marking an item complete, run `node <joeness-setup>/scripts/records-check.mjs
+  --root . --format text` (add `--complete <item>`; add `--approval <file>` with approval_status.py JSON)
+  and fix or report every error; `<joeness-setup>` resolves like `<joedesign>`, to the installed skill.
   An issue stays open until its closure check passes; a workaround is not a fix.
   Questions and "don't record" requests write nothing; no change, no repeat entry. Each
   fact once, linked; keep dated history. Never record credentials or needless
@@ -60,5 +75,6 @@ Adapt paths and agreed scope before applying this body.
   target the changed files affect, not only the one being fixed. Not found ≠ never checked. If a
   source or write fails, say so and continue other independent work.
 - After real work, report six bullets: 작업, 업데이트 파일, 이슈, 해결 (verified fix only; a fix marked `changed` goes under 남은 문제),
-  남은 문제 (unresolved or unverified), 다음 작업; "없음" if empty. Add a brief 상세 보고
+  남은 문제 (unresolved or unverified; each item or issue open past 7 days with its age and what it waits
+  for), 다음 작업; "없음" if empty. Add a brief 상세 보고
   only if needed. Simple questions: just answer.

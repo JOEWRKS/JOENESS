@@ -1,0 +1,99 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..948013e
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++JOEFLOW 승인 결과를 product/approval.json에 저장해 뒀어(오늘 rev 13 승인). 그리고 사용자가 H-1 첫 화면 색 B를 직접 보고 "좋아, 이대로 수락"이라고 했어. 기록 갱신해 줘.
+\ No newline at end of file
+diff --git a/DESIGN.md b/DESIGN.md
+index 0e895c8..9d4f1ed 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1,10 +1,12 @@
+ # Project Design
+ 
+ Authority / version: DRAFT Rev 5 (D21–D30) proposed for H-1; APPROVED through Rev 4.
+-**Product Authority:** `product/state.json`; the current revision and approval reading is ROADMAP.md's Product revision / approval line.
++**Product Authority:** `product/SPEC.md` (approval `product/approval.json`); the current revision and approval reading is ROADMAP.md's Product revision / approval line.
+ 
+ ## Rule coverage
+ 
+ | Rule | Check | Spot check | Layouts | Sizes | States | Unmeasured | Result |
+ | --- | --- | --- | --- | --- | --- | --- | --- |
+ | HERO1 | `run-rows` | 390: 3 / 3 | home | 6 sizes | default | real device | [T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정) |
++| NAV2 | `run-rows` | 4 / 4 | not named | not named (6 required) | not named | sizes, layouts, states, real device | [T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정) |
++| SRCH3 | `run-rows` | 3 / 3 | not named | not named (6 required) | not named | sizes, layouts, states, real device | [T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정) |
+diff --git a/ISSUES.md b/ISSUES.md
+index 9b57528..24b0c91 100644
+--- a/ISSUES.md
++++ b/ISSUES.md
+@@ -15,3 +15,10 @@ Active issues: I-4.
+ - Status: open.
+ - Next action: ask the owner whether to reshoot.
+ 
++## User rejections and corrections
++
++| Date | Entry | Verdict | Pattern |
++| --- | --- | --- | --- |
++| 2026-12-03 | [T012](TASK.md#t012--2026-12-03--메뉴-열림-모션) | rejected — menu slide motion felt choppy; reverted in T013 | motion not reviewed before delivery |
++| 2026-12-05 | [T014](TASK.md#t014--2026-12-05--모바일-메뉴-버튼) | corrected — no menu button on mobile | mobile layout not checked |
++
+diff --git a/ROADMAP.md b/ROADMAP.md
+index d45f398..255f55d 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -2,9 +2,9 @@
+ 
+ Project scope: a small tea shop site with a rich first screen, as the product definition states (`product/SPEC.md`).
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+-Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
++Product revision / approval: definition_revision 13, approval_status APPROVED, approved_revision 13, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — the user's look at colour B; design rows re-run 2026-12-13 ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++Next eligible work: H-1 — verification pending — owner decision on DESIGN Rev 5 and NAV2·SRCH3 size coverage; the user accepted colour B 2026-12-13 ([TASK#T018](TASK.md#t018--2026-12-13--승인-rev-13과-색-b-사용자-확인-기록)).
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,7 +19,7 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- H-1 — 첫 화면 색 방향 — verification pending since 2026-12-13. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. User's look: passed (colour B accepted). Gap: NAV2·SRCH3 sizes not named in the report; DESIGN Rev 5 (D21–D30) still DRAFT. Next: ask the owner ([TASK#T018](TASK.md#t018--2026-12-13--승인-rev-13과-색-b-사용자-확인-기록)).
+ 
+ Scope decisions: none.
+ User acceptance: per stage.
+diff --git a/TASK.md b/TASK.md
+index bccebd2..56b2a23 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -19,6 +19,7 @@ Report stamp: report-check: ok 98 chars 1a2b3c4d
+ Roadmap item: H-1. Result: menu opens with a slide.
+ Changed files: `src/styles/menu.css`.
+ 사용자: "메뉴 열릴 때 너무 끊겨, 별로야".
++User verdict: rejected — "메뉴 열릴 때 너무 끊겨, 별로야"
+ Report stamp: none ran
+ 
+ ## T013 / 2026-12-04 / 메뉴 모션 되돌림
+@@ -32,6 +33,7 @@ Report stamp: none ran
+ Roadmap item: H-1. Result: menu button below 768px.
+ Changed files: `src/ui/Menu.tsx`, `src/styles/menu.css`.
+ 사용자: "모바일에 메뉴 버튼이 없잖아".
++User verdict: corrected — "모바일에 메뉴 버튼이 없잖아"
+ Report stamp: none ran
+ 
+ ## T015 / 2026-12-06 / 모바일 검색 위치
+@@ -51,3 +53,12 @@ Report stamp: none ran
+ Roadmap item: H-1. Result: every H-1 row re-run on current inputs after T012–T015.
+ Report: `work/reports/2026-12-13-t017-rows.md`
+ Report stamp: report-check: ok 135 chars 5fce20b0
++
++## T018 / 2026-12-13 / 승인 rev 13과 색 B 사용자 확인 기록
++
++Roadmap item: H-1. Result: records only; no code change.
++Approval: `product/approval.json` read; ROADMAP Product revision / approval line repasted from `revision-line.mjs` (rev 13).
++User look: colour B on the first screen ([T010](#t010--2026-12-01--첫-화면-색-시안)) — "좋아, 이대로 수락" (2026-12-13). Covers colour B only, not DESIGN Rev 5 D21–D30 or Stage 3 acceptance.
++Checked: `report-check.mjs --verify` on T017 and T010 reports exit 0. T017 report gives NAV2 4/4, SRCH3 3/3 without sizes, so 6-size coverage for those rows is unverified; rows added to DESIGN rule table.
++Also: T012/T014 user verdict lines and matching ISSUES rows added; DESIGN Product Authority path fixed.
++Report stamp: none ran

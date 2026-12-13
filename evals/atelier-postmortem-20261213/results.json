@@ -1,0 +1,198 @@
+{
+  "schema": "joeness.postmortem-arms.v2",
+  "date": "2026-12-13",
+  "control": {
+    "tag": "JOENESS-v2.0.2",
+    "commit": "d9e443a09d90e1895a2256a7c26fd10c5ef8e8d5"
+  },
+  "fix": {
+    "tree": "working tree"
+  },
+  "sets": [
+    {
+      "set": "synthetic",
+      "defects": [
+        {
+          "id": 1,
+          "name": "Next action buried (unbounded ROADMAP lines, link chains)",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "roadmap-line-long",
+              "roadmap-link-chain"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 2,
+          "name": "Stale headers and status summaries",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "heading-shape",
+              "duplicate-stage-heading",
+              "stale-pointer",
+              "stale-gap",
+              "issue-status-conflict",
+              "issues-active-mismatch"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 3,
+          "name": "Same facts repeated; revision line hand-copied",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "repeated-history",
+              "revision-line-shape",
+              "revision-line-mismatch",
+              "design-header-long"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 4,
+          "name": "Files grow without bound; archives must keep retrieval",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "broken-link",
+              "oversize"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 5,
+          "name": "User rejections never reach ISSUES",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "rejection-suspected"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 6,
+          "name": "Stamp drift passes the completion consumer",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "stamp-unverified",
+              "unchecked-visual-change",
+              "stale-stamp"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        },
+        {
+          "id": 7,
+          "name": "No ageing signal for long-open items",
+          "control": {
+            "detector": false,
+            "caughtOnDefective": false,
+            "cleanOnCorrected": false,
+            "ruleInConnectionBody": false,
+            "codes": []
+          },
+          "fix": {
+            "detector": true,
+            "caughtOnDefective": true,
+            "cleanOnCorrected": true,
+            "ruleInConnectionBody": true,
+            "codes": [
+              "aged-open"
+            ]
+          },
+          "verdict": "control fails, fix passes"
+        }
+      ],
+      "control202": {
+        "revisionPrinterEqualsRoadmapLine": false,
+        "revisionCompareOption": false,
+        "completionConsumer": {
+          "entries": [
+            "T012",
+            "T013",
+            "T014",
+            "T015",
+            "T016"
+          ],
+          "reportsNamed": 0,
+          "failed": 0,
+          "verdict": "allows completion (nothing to verify)"
+        }
+      }
+    }
+  ],
+  "localRealProject": {
+    "ran": true,
+    "shown": "7/7 control fails, fix passes",
+    "detail": "kept in the gitignored local folder"
+  }
+}

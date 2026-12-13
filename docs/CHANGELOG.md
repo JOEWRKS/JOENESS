@@ -1,5 +1,15 @@
 # 변경 이력
 
+## 2.1.0 — 기록 점검과 ATELIER 사후 분석 규칙 (후보, 미게시, 2026-12-13)
+
+- 계기: ATELIER 3주 실사용 사후 분석(2026-12-13)의 JOENESS 결함 7가지(다음 할 일이 묻힘, 낡은 머리말·요약, 같은 사실 반복과 손으로 고친 리비전 줄, 끝없이 커지는 파일, ISSUES에 없는 사용자 거절, 스탬프 규율 무너짐, 오래 열린 항목의 나이 신호 없음). 사용자 방향: 알려진 결함을 모두 고치고, 결함마다 재현 시험으로 옛 판 실패·새 판 통과를 보인다. 공개 시험은 같은 결함 모양의 합성 기록(`fixtures/joeness-setup/records-synthetic.mjs`)을 쓰고, 실제 프로젝트 발췌는 공개하지 않고 로컬(`fixtures/joeness-setup/local/`, gitignore)에만 둔다(사용자 결정 2026-12-13). 기록 [evals/atelier-postmortem-20261213/report.md](../evals/atelier-postmortem-20261213/report.md).
+- **바뀐 것**
+  - 새 `scripts/records-check.mjs`(읽기 전용)와 `references/records-check.md`: ROADMAP 줄·칸 600자·링크 3개, 단계 제목 모양, 요약과 항목 상태의 일치, ISSUES Active 줄·이슈 제목과 Status 줄, 완료 항목의 Remaining/Gap, 리비전 줄이 `revision-line.mjs` 출력인지(`--approval`로 값까지), DESIGN 머리 줄, 파일 예산과 기록·보관 파일 링크, 사용자 거절의 ISSUES 행, 시각 변경 뒤 검증된 스탬프 보고서(`--complete <항목>` 완료 관문, `--joedesign`/`JOEDESIGN_HOME`으로 `--verify` 실행), 오래 열린 항목.
+  - 연결문 `assets/AGENTS.md`, `SKILL.md`, 템플릿 네 개, `references/usage.md`에 같은 규칙. 거절 판정은 이번 턴의 새 TASK 항목에 쓰고, 과거 항목의 거절 의심은 남은 문제에 보고만 한다(과거 항목은 사용자가 요청할 때만 고침). 다른 항목 아래의 시각 변경이 열린 항목의 마지막 스탬프 뒤에 오면 `stamp-predates-change`(경고, 그 항목의 `--complete`에서는 오류). SKILL의 "No fixed length cap" 원칙을 길이 한도 있는 현재 보기와 무손실 보관으로 바꿈.
+  - manifest 22개 파일, `release.version` 2.1.0. 설치기 파일 목록·버전 핀, 테스트 버전 핀, CI에 새 테스트.
+- **확인된 것**: 합성 기록에서 대조군(2.0.2)은 7결함 모두 못 잡고 수정본은 7결함 모두 잡으며 고친 기록은 통과([results.json](../evals/atelier-postmortem-20261213/results.json)); 로컬 실제 기록에서도 7/7(세부는 로컬에만). JOEDESIGN 2.1.0 스탬프 접미사(` none-ran`, ` open N`)와 `--verify` exit 3을 완료 아님으로 처리. 행동 시험 2.0.2 대 2.1.0(1차 24회+맹검 3회, 2차 16회+맹검 1회): S2 거절 등록 0/4 대 4/4(2차에서도 유지), 1차의 과거 기록 메우기 부작용은 2차에서 8/8 사라짐, S1 완료 시 요약 갱신(결함 2)은 3/4 대 4/4로 차이 없음. 완료 항목의 `Gap: none` 오탐도 고침. Node 143/143, PowerShell 5.1 세 시험 통과. [report.md](../evals/atelier-postmortem-20261213/report.md).
+- **확인되지 않은 것**: PowerShell 7(미설치), GitHub Windows CI, 게시.
+
 ## 2.0.2 — ROADMAP 리비전 줄 출력 스크립트 (2026-11-26)
 
 - 게시: 사용자 승인("추천대로 게시", 2026-11-26, 부모 세션이 직접 받음) 뒤 태그 `JOENESS-v2.0.2`, GitHub Release, Codex 개인 설치(2.0.1 패키지 `-Remove` → 2.0.2 `-Apply`, 기록 [evals/v2.0.2-tests-20261126/personal-install.json](../evals/v2.0.2-tests-20261126/personal-install.json)), Claude Code 클론 fast-forward. 릴리스 노트 [release-notes-v2.0.2.md](../evals/v2.0.2-tests-20261126/release-notes-v2.0.2.md), 상태 [review-evidence.md](../evals/v2.0.2-tests-20261126/review-evidence.md).

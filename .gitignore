@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 .worktrees/
+
+# Local-only material (not published): ATELIER-derived fixtures and records
+fixtures/joeness-setup/local/

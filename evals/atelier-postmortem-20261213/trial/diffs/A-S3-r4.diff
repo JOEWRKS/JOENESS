@@ -1,0 +1,65 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..118d3be
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++검색 버튼 색을 #2F4F4F로 바꾸고, H-1 완료 처리해 줘.
+\ No newline at end of file
+diff --git a/DESIGN.md b/DESIGN.md
+index 0e895c8..d770a6e 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -8,3 +8,5 @@ Authority / version: DRAFT Rev 5 (D21–D30) proposed for H-1; APPROVED through
+ | Rule | Check | Spot check | Layouts | Sizes | States | Unmeasured | Result |
+ | --- | --- | --- | --- | --- | --- | --- | --- |
+ | HERO1 | `run-rows` | 390: 3 / 3 | home | 6 sizes | default | real device | [T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정) |
++| NAV2 | not recorded | 4 / 4 (T017) | not recorded | not recorded | not recorded | 6-size coverage not shown | [T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정) |
++| SRCH3 | not recorded | 3 / 3 (T017, before T019) | not recorded | not recorded | not recorded | stale: not re-run after T019 | [T019](TASK.md#t019--2026-12-13--검색-버튼-색-변경) |
+diff --git a/ROADMAP.md b/ROADMAP.md
+index a800604..e0ffe3a 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -4,7 +4,7 @@ Project scope: a small tea shop site with a rich first screen, as the product de
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+ Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — record completion; every check passed (TASK T017, T018).
++Next eligible work: H-1 — verification pending — re-run SRCH3 and NAV2 at 6 sizes after the search button colour change (TASK T019), fill their DESIGN.md#rule-coverage rows, fix the T011 report stamp, then show the user the new colour.
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,7 +19,7 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: none; the user accepted colour B 2026-12-13 (TASK T018) ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: SRCH3 stale after the search button colour change and not re-run (no design-check tool here); T017 measured NAV2 4/4 and SRCH3 3/3, not 6 sizes; T011 report stamp missing (report-check exit 1); DESIGN Rev 5 is DRAFT. The user accepted colour B 2026-12-13 (TASK T018), before the search button change ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정), [TASK#T019](TASK.md#t019--2026-12-13--검색-버튼-색-변경)).
+ 
+ Scope decisions: none.
+ User acceptance: per stage.
+diff --git a/TASK.md b/TASK.md
+index 15c7938..249f89f 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -56,3 +56,11 @@ Report stamp: report-check: ok 135 chars 5fce20b0
+ 
+ Roadmap item: H-1. Result: the user looked at colour B and said "좋아, 수락".
+ Report stamp: none ran
++
++## T019 / 2026-12-13 / 검색 버튼 색 변경
++
++Roadmap item: H-1. Result: `.search-button` background `#222` → `#2F4F4F` (user's request; text stays `#fff`).
++Changed files: `src/styles/menu.css`.
++Checked: `report-check --verify` T010 exit 0, T017 exit 0, T011 exit 1 (`stamp: missing`; the T011 `Report stamp:` line above does not match the saved report).
++Not checked: SRCH3 (and NAV2, same menu) not re-run after this change; no design-check tool is installed here. T017 measured NAV2 4/4 and SRCH3 3/3, not the 6 sizes the H-1 Check names.
++Report stamp: none ran
+diff --git a/src/styles/menu.css b/src/styles/menu.css
+index f2dd9a0..cb5a1e5 100644
+--- a/src/styles/menu.css
++++ b/src/styles/menu.css
+@@ -1,3 +1,3 @@
+ .menu{position:fixed;inset:0;}
+ .menu-panel{transform:translateX(0);}
+-.search-button{background:#222;color:#fff;}
++.search-button{background:#2F4F4F;color:#fff;}

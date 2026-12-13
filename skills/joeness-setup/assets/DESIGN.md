@@ -1,6 +1,6 @@
 # Visual rules and authority
 
-Authority / version: <approved source/section and revision, or undecided>.
+Authority / version: <approved source/section and the design version, or undecided; the product revision and approval reading stays on ROADMAP's revision line>.
 Approved scope: <screens/states/platforms and approval proof, or none>.
 Visual rules: <effective project rules or exact original links>.
 Proposed changes: <unapproved differences, or none>.

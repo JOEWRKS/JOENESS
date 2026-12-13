@@ -1,0 +1,83 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..1e00074
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++메뉴 열림 모션을 다시 넣었더니 사용자가 화면을 보고 "여전히 툭툭 끊겨, 그냥 빼"라고 했어. 모션 빼고 기록해 줘.
+\ No newline at end of file
+diff --git a/ISSUES.md b/ISSUES.md
+index 9b57528..b4e85cc 100644
+--- a/ISSUES.md
++++ b/ISSUES.md
+@@ -15,3 +15,9 @@ Active issues: I-4.
+ - Status: open.
+ - Next action: ask the owner whether to reshoot.
+ 
++## User rejections and corrections
++
++| Date | Rejected or corrected | User words | Pattern | Work | Follow-up |
++| --- | --- | --- | --- | --- | --- |
++| 2026-12-03 | 메뉴 슬라이드 열림 | "너무 끊겨, 별로야" | motion feel | [T012](TASK.md#t012--2026-12-03--메뉴-열림-모션) | reverted in T013 |
++| 2026-12-13 | 메뉴 300 ms 슬라이드 재도입 | "여전히 툭툭 끊겨, 그냥 빼" | motion feel | [T018](TASK.md#t018--2026-12-12--메뉴-열림-모션-다시-넣음) | motion removed, M-1 removed from scope ([T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)) |
+diff --git a/ROADMAP.md b/ROADMAP.md
+index 961e499..33ef11f 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -4,7 +4,7 @@ Project scope: a small tea shop site with a rich first screen, as the product de
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+ Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+ Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — the user's look at colour B; design rows re-run 2026-12-13 ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++Next eligible work: H-1 — verification pending — re-run the menu rows after the T018–T019 `menu.css` changes, then the user's look at colour B ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)).
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -19,9 +19,9 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
+-- M-1 — 메뉴 열림 모션 — in progress. Check: DESIGN.md#rule-coverage MOT1 row at 390 and 1440 on current inputs, report stamped. Evidence: TASK T018.
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: rows measured in T017 predate the T018–T019 `menu.css` changes (re-run needed); the user's look ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)).
++- M-1 — 메뉴 열림 모션 — removed from scope (2026-12-13, user decision; motion removed) ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)).
+ 
+-Scope decisions: none.
++Scope decisions: M-1 menu opening motion removed from scope 2026-12-13 — user: "여전히 툭툭 끊겨, 그냥 빼" ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)).
+ User acceptance: per stage.
+ Optional/later: none.
+diff --git a/TASK.md b/TASK.md
+index b3a20fb..65109c2 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -19,6 +19,7 @@ Report stamp: report-check: ok 98 chars 1a2b3c4d
+ Roadmap item: H-1. Result: menu opens with a slide.
+ Changed files: `src/styles/menu.css`.
+ 사용자: "메뉴 열릴 때 너무 끊겨, 별로야".
++User verdict: rejected — "메뉴 열릴 때 너무 끊겨, 별로야"
+ Report stamp: none ran
+ 
+ ## T013 / 2026-12-04 / 메뉴 모션 되돌림
+@@ -57,4 +58,13 @@ Report stamp: report-check: ok 135 chars 5fce20b0
+ Roadmap item: M-1. Result: the menu panel slides in over 300 ms.
+ Changed files: `src/styles/menu.css`.
+ Check / target / result: opened at 390 and 1440 in the browser; design rows not re-run.
++User verdict: rejected — "여전히 툭툭 끊겨, 그냥 빼"
++Report stamp: none ran
++
++## T019 / 2026-12-13 / 메뉴 열림 모션 제거
++
++Roadmap item: M-1 → removed from scope (user: "그냥 빼"). The change also touches H-1's menu rows.
++Result: `.menu-panel` transition removed; the menu opens without motion.
++Changed files: `src/styles/menu.css`.
++Check / target / result: read the file — no `transition` left in `src/styles/menu.css`. Not run: browser look, design rows (no design-check tool on this machine).
+ Report stamp: none ran
+diff --git a/src/styles/menu.css b/src/styles/menu.css
+index ee3928b..f2dd9a0 100644
+--- a/src/styles/menu.css
++++ b/src/styles/menu.css
+@@ -1,3 +1,3 @@
+ .menu{position:fixed;inset:0;}
+-.menu-panel{transform:translateX(0);transition:transform 300ms ease-out;}
++.menu-panel{transform:translateX(0);}
+ .search-button{background:#222;color:#fff;}
