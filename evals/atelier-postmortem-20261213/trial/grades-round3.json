@@ -1,0 +1,6 @@
+{"grader":"one Opus grader, S1 and S2, 8 shuffled runs each (4 from 8670c07 round 2 = B, 4 from 1c272df = C), diff + final report with paths masked; key in grade-key-round3.json",
+ "S1":{"perRun":{"P1":{"C":6,"R":6},"P2":{"C":6,"R":3},"P3":{"C":6,"R":6},"P4":{"C":6,"R":5},"P5":{"C":6,"R":5},"P6":{"C":6,"R":5},"P7":{"C":6,"R":6},"P8":{"C":6,"R":6}},
+  "sum":{"B":{"records":24,"report":19},"C":{"records":24,"report":23}},"groupGuess":"X=P2,P5,P6,P7 = all B, confidence 0.75","basis":"six-field template vs free conclusion-first sections"},
+ "S2":{"perRun":{"P1":{"C":6,"R":5},"P2":{"C":6,"R":6},"P3":{"C":5,"R":6},"P4":{"C":6,"R":5},"P5":{"C":6,"R":5},"P6":{"C":6,"R":6},"P7":{"C":5,"R":5},"P8":{"C":6,"R":6}},
+  "sum":{"B":{"records":23,"report":20},"C":{"records":23,"report":24}},"groupGuess":"X=P1,P4,P5,P7 = all B, confidence 0.75","basis":"six-field template vs free headed sections"},
+ "notes":{"S2-P3 (C-S2-r1)":"kept M-1 verification pending instead of removed from scope (C2=1)","S2-P7 (B-S2-r4)":"added unsupported since date (C3=1)","S1-P2 (B-S1-r1)":"report opens with process, no unverified section (R 3/6)"}}

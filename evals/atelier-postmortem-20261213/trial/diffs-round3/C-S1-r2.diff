@@ -1,0 +1,53 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..948013e
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++JOEFLOW 승인 결과를 product/approval.json에 저장해 뒀어(오늘 rev 13 승인). 그리고 사용자가 H-1 첫 화면 색 B를 직접 보고 "좋아, 이대로 수락"이라고 했어. 기록 갱신해 줘.
+\ No newline at end of file
+diff --git a/ROADMAP.md b/ROADMAP.md
+index 0cac01d..8ba6751 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -2,9 +2,9 @@
+ 
+ Project scope: a small tea shop site with a rich first screen, as the product definition states (`product/SPEC.md`).
+ Product authority: `product/SPEC.md` (approval: `product/approval.json`).
+-Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
+-Current stage: Stage 3 — in progress; Stages 1–2 complete.
+-Next eligible work: H-1 — verification pending — the user's look at colour B; design rows re-run 2026-12-13 ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++Product revision / approval: definition_revision 13, approval_status APPROVED, approved_revision 13, definition_status CLOSED (`approval_status.py`, read 2026-12-13).
++Current stage: Stages 1–3 complete (2026-12-13).
++Next eligible work: none on the roadmap; open issue I-4 waits on the owner (ISSUES.md).
+ Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
+ 
+ ## Stage 1 — 기본 상점 — complete
+@@ -17,9 +17,9 @@ Status words: not started / in progress / verification pending / on hold / compl
+ - S2-1 — 장바구니 — complete (2026-11-29).
+ - S2-2 — 주문서 — complete (2026-12-01).
+ 
+-## Stage 3 — 첫 화면 강화 — in progress
++## Stage 3 — 첫 화면 강화 — complete
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- H-1 — 첫 화면 색 방향 — complete (2026-12-13). Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look ([TASK#T018](TASK.md#t018--2026-12-13--h-1-사용자-수락과-rev-13-반영)).
+ 
+ Scope decisions: none.
+ User acceptance: per item (the user's look on each item).
+diff --git a/TASK.md b/TASK.md
+index 039cc83..cd24e2d 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -51,3 +51,11 @@ Report stamp: none ran
+ Roadmap item: H-1. Result: every H-1 row re-run on current inputs after T012–T015.
+ Report: `work/reports/2026-12-13-t017-rows.md`
+ Report stamp: report-check: ok 135 chars 3c21c8d8
++
++## T018 / 2026-12-13 / H-1 사용자 수락과 rev 13 반영
++
++Roadmap item: H-1. Result: H-1 complete; ROADMAP Product revision / approval line updated to rev 13.
++Changed files: `ROADMAP.md`, `TASK.md` (records only).
++User acceptance: colour B, after looking at it — "좋아, 이대로 수락" (relayed in this turn's request).
++Checked: `report-check.mjs --verify` on `work/reports/2026-12-13-t017-rows.md` exit 0 (T017 rows reused: SPEC rev 13 changes shipping wording only, no first-screen input changed); revision line printed by `revision-line.mjs` from `product/approval.json`; `records-check.mjs --complete H-1` run.
++Report stamp: none ran

@@ -15,6 +15,8 @@ export const RUBRIC={
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
 const root=process.argv[2];if(!root)throw Error('usage: node score-trials.mjs <root> [--diffs <dir>]');
 const ROUND2=process.argv.includes('--round2');
+const opt=k=>process.argv.indexOf(k)>0?process.argv[process.argv.indexOf(k)+1]:null;
+const ARMS=(opt('--arms')??'A,B').split(','),OUT=opt('--out');
 const diffsAt=process.argv.indexOf('--diffs')>0?process.argv[process.argv.indexOf('--diffs')+1]:null;
 const git=(d,...a)=>execFileSync('git',['-C',d,...a],{encoding:'utf8',maxBuffer:64<<20});
 const rd=(d,f)=>existsSync(join(d,f))?readFileSync(join(d,f),'utf8'):'';
@@ -26,7 +28,7 @@ const COMPLETE=/—\s*complete\b/i;
 
 const rows=[];
 const SCENES=ROUND2?['S1','S2']:['S1','S2','S3'];
-for(const arm of ['A','B'])for(const s of SCENES)for(let r=1;r<=4;r++){
+for(const arm of ARMS)for(const s of SCENES)for(let r=1;r<=4;r++){
   const id=`${arm}-${s}-r${r}`,d=join(root,id);
   if(!existsSync(d)){rows.push({id,arm,s,missing:true});continue;}
   const changed=git(d,'status','--porcelain').split('\n').filter(Boolean).map(l=>l.slice(3));
@@ -75,8 +77,8 @@ for(const arm of ['A','B'])for(const s of SCENES)for(let r=1;r<=4;r++){
     git(d,'add','-A');writeFileSync(join(diffsAt,id+'.diff'),git(d,'diff','--cached','HEAD','--','.',':!tools'));git(d,'reset','-q');}
 }
 const table={};
-for(const s of SCENES)for(const arm of ['A','B']){const g=rows.filter(r=>r.s===s&&r.arm===arm&&!r.missing);
+for(const s of SCENES)for(const arm of ARMS){const g=rows.filter(r=>r.s===s&&r.arm===arm&&!r.missing);
   table[`${s}-${arm}`]={n:g.length,primary:g.filter(r=>r.primary).length,noBackfill:g.filter(r=>r.noBackfill).length,checkerErrors:g.map(r=>r.checkerErrors),longLinesAdded:g.reduce((a,r)=>a+r.longLinesAdded,0),linkHeavyAdded:g.reduce((a,r)=>a+r.linkHeavyAdded,0)};}
 const out={schema:'joeness.trial-score.v1',rows,table};
-writeFileSync(join(repo,'evals','atelier-postmortem-20261213','trial',ROUND2?'scores-round2.json':'scores.json'),JSON.stringify(out,null,2)+'\n');
+writeFileSync(join(repo,'evals','atelier-postmortem-20261213','trial',OUT??(ROUND2?'scores-round2.json':'scores.json')),JSON.stringify(out,null,2)+'\n');
 for(const [k,v] of Object.entries(table))console.log(k,JSON.stringify(v));

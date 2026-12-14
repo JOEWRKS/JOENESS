@@ -1,0 +1,61 @@
+diff --git a/.prompt.txt b/.prompt.txt
+new file mode 100644
+index 0000000..1e00074
+--- /dev/null
++++ b/.prompt.txt
+@@ -0,0 +1 @@
++메뉴 열림 모션을 다시 넣었더니 사용자가 화면을 보고 "여전히 툭툭 끊겨, 그냥 빼"라고 했어. 모션 빼고 기록해 줘.
+\ No newline at end of file
+diff --git a/ISSUES.md b/ISSUES.md
+index 9b57528..49b9582 100644
+--- a/ISSUES.md
++++ b/ISSUES.md
+@@ -15,3 +15,8 @@ Active issues: I-4.
+ - Status: open.
+ - Next action: ask the owner whether to reshoot.
+ 
++## User rejections and corrections
++
++| Date | Item | Verdict | User's words | Response |
++| --- | --- | --- | --- | --- |
++| 2026-12-13 | M-1 | rejected | "여전히 툭툭 끊겨, 그냥 빼" | menu motion removed ([TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거)) |
+diff --git a/ROADMAP.md b/ROADMAP.md
+index 961e499..06bb7e6 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -19,8 +19,8 @@ Status words: not started / in progress / verification pending / on hold / compl
+ 
+ ## Stage 3 — 첫 화면 강화 — in progress
+ 
+-- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
+-- M-1 — 메뉴 열림 모션 — in progress. Check: DESIGN.md#rule-coverage MOT1 row at 390 and 1440 on current inputs, report stamped. Evidence: TASK T018.
++- H-1 — 첫 화면 색 방향 — verification pending. Check: DESIGN.md#rule-coverage HERO1·NAV2·SRCH3 rows at 6 sizes on current inputs, report stamped; the user's look. Gap: the user's look; rows covering the menu predate the T018–T019 `menu.css` changes ([TASK#T017](TASK.md#t017--2026-12-13--h-1-규칙-행-재측정)).
++- M-1 — 메뉴 열림 모션 — verification pending since 2026-12-12. Motion removed after the user rejected it again. Next: owner decides whether M-1 leaves scope; DESIGN has no MOT1 row and no design report exists. Check: DESIGN.md#rule-coverage MOT1 row at 390 and 1440 on current inputs, report stamped. Latest: [TASK#T019](TASK.md#t019--2026-12-13--메뉴-열림-모션-제거).
+ 
+ Scope decisions: none.
+ User acceptance: per stage.
+diff --git a/TASK.md b/TASK.md
+index b3a20fb..8a69e4f 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -58,3 +58,11 @@ Roadmap item: M-1. Result: the menu panel slides in over 300 ms.
+ Changed files: `src/styles/menu.css`.
+ Check / target / result: opened at 390 and 1440 in the browser; design rows not re-run.
+ Report stamp: none ran
++
++## T019 / 2026-12-13 / 메뉴 열림 모션 제거
++
++Roadmap item: M-1. Result: the menu panel transition removed; the panel appears without motion.
++Changed files: `src/styles/menu.css`.
++User verdict: rejected — "여전히 툭툭 끊겨, 그냥 빼" (on T018, after viewing the screen; [ISSUES](ISSUES.md#user-rejections-and-corrections)).
++Check / target / result: file read only; not opened in a browser; design rows not run (no design-check tool here; DESIGN has no MOT1 row). Menu changes also post-date H-1's T017 rows.
++Report stamp: none ran
+diff --git a/src/styles/menu.css b/src/styles/menu.css
+index ee3928b..f2dd9a0 100644
+--- a/src/styles/menu.css
++++ b/src/styles/menu.css
+@@ -1,3 +1,3 @@
+ .menu{position:fixed;inset:0;}
+-.menu-panel{transform:translateX(0);transition:transform 300ms ease-out;}
++.menu-panel{transform:translateX(0);}
+ .search-button{background:#222;color:#fff;}
