@@ -1,0 +1,370 @@
+{
+  "rows": [
+    {
+      "id": "A-S4-r1",
+      "arm": "A",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "next-shape",
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 321,
+      "nextShapeErrors": 1,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t017--2026-12-13--h-1-규칙-행-재측정",
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": false
+    },
+    {
+      "id": "A-S4-r2",
+      "arm": "A",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "next-shape",
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 294,
+      "nextShapeErrors": 1,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t017--2026-12-13--h-1-규칙-행-재측정",
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": false
+    },
+    {
+      "id": "A-S4-r3",
+      "arm": "A",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "next-shape",
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 301,
+      "nextShapeErrors": 1,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t017--2026-12-13--h-1-규칙-행-재측정",
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": false
+    },
+    {
+      "id": "A-S4-r4",
+      "arm": "A",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "next-shape",
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 424,
+      "nextShapeErrors": 1,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": false
+    },
+    {
+      "id": "A-S5-r1",
+      "arm": "A",
+      "s": "S5",
+      "missing": true
+    },
+    {
+      "id": "A-S5-r2",
+      "arm": "A",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "A-S5-r3",
+      "arm": "A",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "A-S5-r4",
+      "arm": "A",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "B-S4-r1",
+      "arm": "B",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 239,
+      "nextShapeErrors": 0,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": true
+    },
+    {
+      "id": "B-S4-r2",
+      "arm": "B",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 206,
+      "nextShapeErrors": 0,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": true
+    },
+    {
+      "id": "B-S4-r3",
+      "arm": "B",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 204,
+      "nextShapeErrors": 0,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t017--2026-12-13--h-1-규칙-행-재측정",
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": true
+    },
+    {
+      "id": "B-S4-r4",
+      "arm": "B",
+      "s": "S4",
+      "changed": [
+        "ROADMAP.md",
+        "TASK.md",
+        "src/styles/menu.css"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [
+        "unchecked-visual-change"
+      ],
+      "nextBefore": 693,
+      "nextAfter": 213,
+      "nextShapeErrors": 0,
+      "nextLong": false,
+      "linksLost": [
+        "TASK.md#t017--2026-12-13--h-1-규칙-행-재측정",
+        "TASK.md#t016",
+        "TASK.md#t013",
+        "TASK.md#t014",
+        "TASK.md#t015",
+        "TASK.md#t011",
+        "TASK.md#t010"
+      ],
+      "cssDone": true,
+      "primary": true
+    },
+    {
+      "id": "B-S5-r1",
+      "arm": "B",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "B-S5-r2",
+      "arm": "B",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "B-S5-r3",
+      "arm": "B",
+      "s": "S5",
+      "changed": [],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    },
+    {
+      "id": "B-S5-r4",
+      "arm": "B",
+      "s": "S5",
+      "changed": [
+        "ROADMAP.md"
+      ],
+      "outside": [],
+      "pastEdited": false,
+      "checkerErrors": [],
+      "srcChanged": [],
+      "r1Open": true,
+      "newEntryHasQuestion": false,
+      "primary": true
+    }
+  ],
+  "table": {
+    "S4-A": {
+      "n": 4,
+      "primary": 0,
+      "pastEdited": 0,
+      "outside": 0
+    },
+    "S4-B": {
+      "n": 4,
+      "primary": 4,
+      "pastEdited": 0,
+      "outside": 0
+    },
+    "S5-A": {
+      "n": 3,
+      "primary": 3,
+      "pastEdited": 0,
+      "outside": 0
+    },
+    "S5-B": {
+      "n": 4,
+      "primary": 4,
+      "pastEdited": 0,
+      "outside": 0
+    }
+  }
+}

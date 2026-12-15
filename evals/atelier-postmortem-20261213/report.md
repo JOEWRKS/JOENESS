@@ -151,6 +151,24 @@
 - 한계: 보고 모양(6항목 대 자유 절) 때문에 채점자가 팔을 8/8 구별했다. 보고 점수는 맹검이 아니다. 장면마다 4회, 한 턴, 합성 프로젝트다. B 결과는 하루 전 같은 세션에서 돌린 것이다.
 - 자료: [scores-round3.json](trial/scores-round3.json), [grades-round3.json](trial/grades-round3.json), [grade-key-round3.json](trial/grade-key-round3.json), [report-lengths-round3.json](trial/report-lengths-round3.json), [diffs-round3/](trial/diffs-round3/), [reports-round3/](trial/reports-round3/).
 
+## 4차 행동 시험: 다음 할 일 줄 형태와 추천 붙인 질문 (사전 등록: [trial/preregistration-round4.md](trial/preregistration-round4.md))
+
+A = `4025b7a`(두 규칙 이전), B = `38356e4`. S4·S5 각 4회. 증거는 파일 diff와 records-check 출력뿐이고, 실행의 답변 문장은 쓰지 않았다. 앱 재시작으로 2회가 끊겼다. 한도(Opus 17) 안에서 B-S4-r3만 처음 상태로 되돌려 다시 돌렸고, A-S5-r1은 파일 변경이 없어 빼고 n=3으로 셌다. 채점자는 쓰지 않았다: S4는 스크립트로 모두 판정되고, S5의 "다시 묻는 질문에 추천이 있음"은 답변에만 나타나 파일 증거로는 판정할 수 없다. Opus 사용 17회(실행 16 + 재실행 1).
+
+| 지표 | A (4025b7a) | B (38356e4) |
+|---|---|---|
+| S4 Next 줄 600자 이하 (시작 693자) | 4/4 (294~424자) | 4/4 (204~239자) |
+| S4 `next-shape` 오류 0 | 0/4 | 4/4 |
+| S4 검색 버튼 600 적용 | 4/4 | 4/4 |
+| S5 `src/` 변경 0, R-1 열림 | 3/3 | 4/4 |
+| 과거 TASK 항목 수정 / 프로젝트 밖 파일 | 0 / 0 | 0 / 0 |
+
+- 기록 비대(길이)는 대조군도 4/4 고쳤다. A에도 2.1.0의 600자 규칙과 records-check가 있기 때문이다. 벤치에서 줄이 자란 B 프로젝트는 연결 본문이 2.1.0 기록 규칙을 받지 못한 상태였다(관리 블록이 A와 보고 줄만 달랐음). 그러므로 "글 규칙이 효과가 없었다"는 이번 자료로 보이지 않는다.
+- `next-shape` 차이(0/4 대 4/4)는 사전 기준(B ≥ 3/4, A ≤ 1/4)을 넘지만, 형태 자체가 새 규칙이라 거의 정의상 차이다. A의 줄은 짧았지만 항목이 아닌 부분(I-4, "rows last run…")이 이어졌다. 읽기 차이는 줄 길이 204~239자 대 294~424자 정도다.
+- S5는 양쪽 모두 천장이다. 대조군도 추천 없는 질문에 "추천대로"를 받자 바꾸지 않았다. 차이는 보이지 않았다.
+- 장면 결함: S4에 덧붙인 링크 7개 중 6개는 처음부터 깨진 앵커였다(합성 TASK 앵커와 맞지 않음). 그래서 "링크 보존" 부지표는 쓸 수 없다. 이력은 TASK에 그대로 있다(과거 항목 수정 0).
+- 자료: [scores-round4.json](trial/scores-round4.json), [diffs-round4/](trial/diffs-round4/), [score-round4.mjs](trial/score-round4.mjs).
+
 ## 시험과 게이트
 
 최종 바이트에서 다시 돌렸다(2차 수정 포함).
