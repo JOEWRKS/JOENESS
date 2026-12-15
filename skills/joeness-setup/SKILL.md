@@ -137,6 +137,10 @@ source owns approval. Each stage has an entry condition
 and completion condition. Each required
 outcome has an ID, status, check/criterion and proof or exact gap. Separate checks
 that can independently pass; do not turn every implementation step into a gate.
+`Next eligible work:` holds one `<ID> — <status> — <next step> [<TASK id>](link)` per
+open item, joined by `; `, with detail in the item line and TASK; a longer existing
+line is rewritten into this shape at its next update, history kept in TASK
+(records-check `next-shape`).
 Write each open status with `since YYYY-MM-DD`; an item or issue open past 7 days is
 reported with its age and what it waits for, so the owner decides, closes or holds it.
 Use the approved order. A small project can have one stage. With unknown goals,
@@ -148,6 +152,8 @@ States: not started, in progress, verification pending, on hold, complete,
 removed from scope. Holds and missing required checks remain open. Scope removal
 requires an authorized decision/reason; retain the item, never count it as passed.
 Keep technical verification and required user acceptance distinct.
+A question to the user about a decision carries a recommendation; an answer that
+does not map to one option changes nothing, and that item alone stays open.
 Where a required outcome depends on an external specialist verdict, write its exact
 check in that item's Check column, e.g. the [review gate](references/review-gate.md)
 command with pinned scope/criteria, current target inputs and result path. The

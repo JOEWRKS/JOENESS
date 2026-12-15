@@ -225,6 +225,14 @@ export function check(options){
     const named=items.filter(it=>rest.startsWith(it.id)||new RegExp('^\\W*'+it.id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(rest));
     const ref=named.sort((a,b)=>b.id.length-a.id.length)[0];
     if(ref&&CLOSED.has(ref.status))add('error','next-stale','ROADMAP.md',nextIdx+1,`next eligible work names ${ref.id}, which is ${ref.status}`);
+    // Shape: one "<ID> — <status> — <next step> [link]" per open item, joined by "; " (or none).
+    if(!/^(none|없음)(?![A-Za-z0-9가-힣])/i.test(rest)){
+      const segs=rest.replace(/\.\s*$/,'').split(/;\s+/);
+      const head=seg=>items.find(it=>new RegExp('^\\W*'+it.id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z0-9-])').test(seg));
+      const noId=segs.filter(seg=>!head(seg)).length;
+      const many=segs.filter(seg=>head(seg)&&(seg.match(/\]\(/g)||[]).length>1).map(seg=>head(seg).id);
+      if(noId||many.length)add('error','next-shape','ROADMAP.md',nextIdx+1,`Next eligible work is not one "<ID> — <status> — <next step> [link]" per open item: ${noId?noId+' of '+segs.length+' part(s) start with no ROADMAP item ID':''}${noId&&many.length?'; ':''}${many.length?'more than one link for '+many.join(', '):''}; move detail to the item line or TASK`,{parts:segs.length,noId,manyLinks:many});
+    }
   }
   const revIdx=lines.findIndex(l=>/^product revision \/ approval:/i.test(l));
   if(revIdx>=0){

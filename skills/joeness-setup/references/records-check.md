@@ -26,6 +26,7 @@ arguments or unreadable input. JSON output is `joeness.records-check.v1`
 | stale-pointer | error | a heading, Current stage or Next line restating an item's status or TASK pointer that the item no longer has (2) |
 | stale-gap | error | `Remaining:`, `Gap:`, `Open:` or `Pending:` on a complete or removed item (2) |
 | next-stale / next-missing | error | Next eligible work names a closed item, or is missing (1, 2) |
+| next-shape | error | `Next eligible work:` is not one `<ID> — <status> — <next step> [link]` per open item joined by `; ` (a part with no item ID, or more than one link for an item) (1) |
 | issues-active-mismatch | error | `Active issues:` differs from the open and mitigated entries (2) |
 | issue-status-conflict | error | an issue heading and its Status line disagree (2) |
 | revision-line-shape | error | the Product revision / approval line is not revision-line.mjs output (3) |

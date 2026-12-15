@@ -74,6 +74,17 @@ test('defect 2 - a complete item that says "Gap: none" or "Gap: 없음" is not a
   assert.equal(errs(run(d),'stale-gap').length,1);
 });
 
+test('defect 1 - Next eligible work keeps one "<ID> — <status> — <next step> [link]" per open item',t=>{
+  const d=project(t,'after');
+  const set=v=>edit(d,'ROADMAP.md',s=>s.replace(/^Next eligible work: .*$/m,'Next eligible work: '+v));
+  assert.equal(errs(run(d),'next-shape').length,0);
+  set('none — every ROADMAP item is complete.');assert.equal(errs(run(d),'next-shape').length,0);
+  set("H-1 — verification pending since 2026-12-01 — the user's look [TASK#T017](TASK.md#t017); budget raised on the relayed answer [TASK#T016](TASK.md#t016).");
+  const e=errs(run(d),'next-shape');assert.equal(e.length,1);assert.match(e[0].message,/1 of 2 part\(s\) start with no ROADMAP item ID/);
+  set("H-1 — verification pending since 2026-12-01 — the user's look [TASK#T017](TASK.md#t017) [TASK#T016](TASK.md#t016).");
+  assert.match(errs(run(d),'next-shape')[0].message,/more than one link for H-1/);
+});
+
 test('defect 3 - repeated revision facts: commentary on the revision line and a history-laden DESIGN header fail',t=>{
   const r=run(project(t,'before'),{approval:APPROVAL});
   for(const c of ['revision-line-shape','revision-line-mismatch','repeated-history','design-header-long'])assert.ok(errs(r,c).length>=1,c);
@@ -196,6 +207,10 @@ test('connection body, SKILL and templates carry the 2.1.0 record rules',()=>{
   for(const term of ['## Record health check','records-check.md','--complete <item>','User rejections and corrections','`since YYYY-MM-DD`'])assert.ok(skill.includes(term),term);
   assert.match(body,/A suspected rejection in a past entry is reported as remaining work only; do not edit past entries unless the user asks\./);
   assert.match(skill,/past entries are not edited unless the user asks/);
+  assert.match(body,/Next eligible work holds one `<ID> — <status, since YYYY-MM-DD> — <next step>\n  \[<TASK id>\]\(link\)` per open item/);
+  assert.match(body,/When you ask the user to decide, give your recommendation\. An answer that does not map to one option\n  changes nothing: ask again and keep only that item open\./);
+  assert.match(skill,/records-check `next-shape`/);
+  assert.match(skill,/A question to the user about a decision carries a recommendation/);
   assert.match(read('assets/ISSUES.md'),/^## User rejections and corrections$/m);
   assert.match(read('assets/ROADMAP.md'),/Line limits: each line or table cell at most 600 characters and 3 links/);
   assert.match(read('assets/TASK.md'),/^User verdict: /m);

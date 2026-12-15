@@ -67,7 +67,7 @@ Project scope: a small tea shop site with a rich first screen, as the product de
 Product authority: \`product/state.json\`.
 Product revision / approval: definition_revision 12, approval_status APPROVED, approved_revision 12, definition_status CLOSED (\`approval_status.py\`, read 2026-12-13).
 Current stage: Stage 3 — in progress; Stages 1–2 complete.
-Next eligible work: H-1 — verification pending since 2026-12-01 — the user's look at colour B; design rows re-run 2026-12-13 (${link('T017')}).
+Next eligible work: H-1 — verification pending since 2026-12-01 — the user's look at colour B, design rows re-run 2026-12-13 ${link('T017')}.
 Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
 
 ## Stage 1 — 기본 상점 — complete

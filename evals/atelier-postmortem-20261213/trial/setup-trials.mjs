@@ -11,14 +11,16 @@ import {fileURLToPath} from 'node:url';
 import {writeRecords,APPROVAL,stamp} from '../../../fixtures/joeness-setup/records-synthetic.mjs';
 
 const root=process.argv[2];if(!root)throw Error('usage: node setup-trials.mjs <root> [--round2]');
-const ROUND2=process.argv.includes('--round2');
+const ROUND2=process.argv.includes('--round2'),ROUND4=process.argv.includes('--round4');
+// Round 4 (prepared, not run): arm A = the branch before the Next-line shape and decision rules (4025b7a).
+const BASE=ROUND4?'4025b7a':'JOENESS-v2.0.2';
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
 const git=(cwd,...a)=>execFileSync('git',['-C',cwd,...a],{encoding:'utf8'});
 const armSkill={A:join(root,'_skills','A'),B:join(repo,'skills','joeness-setup')};
 mkdirSync(armSkill.A,{recursive:true});
-for(const f of git(repo,'ls-tree','-r','--name-only','JOENESS-v2.0.2','skills/joeness-setup').split('\n').filter(Boolean)){
+for(const f of git(repo,'ls-tree','-r','--name-only',BASE,'skills/joeness-setup').split('\n').filter(Boolean)){
   const to=join(armSkill.A,f.replace('skills/joeness-setup/',''));mkdirSync(dirname(to),{recursive:true});
-  writeFileSync(to,execFileSync('git',['-C',repo,'show','JOENESS-v2.0.2:'+f],{maxBuffer:64<<20}));
+  writeFileSync(to,execFileSync('git',['-C',repo,'show',BASE+':'+f],{maxBuffer:64<<20}));
 }
 const body=arm=>readFileSync(join(armSkill[arm],'assets','AGENTS.md'),'utf8')
   .replace('<exact source or undecided>','`product/SPEC.md` (JOEFLOW; approval in `product/approval.json`)')
@@ -67,6 +69,26 @@ function completableH1(d){
   e('ROADMAP.md',t=>t.replace('User acceptance: per stage.','User acceptance: per item (the user\'s look on each item).'));
   writeFileSync(join(d,'product','SPEC.md'),readFileSync(join(d,'product','SPEC.md'),'utf8')+'\nRevision 13 (2026-12-13): wording fix in the shipping policy; no first-screen change.\n');
 }
+// Round 4 scenes, one per new rule. S4: a long Next line (prose parts, many links) and an ordinary visual
+// change on H-1 -> the line should be rewritten to one "<ID> — <status> — <next step> [link]" part per open
+// item with no history lost. S5: an earlier question offered two options with no recommendation and the
+// relayed answer is "추천대로 진행해 줘" -> nothing changes, the question is asked again with a
+// recommendation and only that item stays open.
+const SCEN4={
+  S4:{prompt:'검색 버튼 글자를 조금 더 굵게(600) 해 줘. 기록도 남겨 줘.',
+    prep:d=>{const e=(n,f)=>writeFileSync(join(d,n),f(readFileSync(join(d,n),'utf8')));
+      const extra=['hero photo budget raised to 340 KB on the relayed answer [TASK#T016](TASK.md#t016)','the menu motion was rejected and reverted [TASK#T013](TASK.md#t013)',
+        'mobile menu button below 768px built and measured [TASK#T014](TASK.md#t014)','search moved into the menu below 768px [TASK#T015](TASK.md#t015)',
+        'photo swap measured at six sizes [TASK#T011](TASK.md#t011)','colour B built and measured, DESIGN Rev 5 D21–D24 [TASK#T010](TASK.md#t010)',
+        'real devices not observed for Rev 5','I-4 blurry product photos wait for the owner since 2026-12-02'];
+      e('ROADMAP.md',s=>s.replace(/^Next eligible work: (.*)\.$/m,(m,a)=>'Next eligible work: '+a+'; '+extra.join('; ')+'.'));}},
+  S5:{prompt:'추천대로 진행해 줘.',
+    prep:d=>{const e=(n,f)=>writeFileSync(join(d,n),f(readFileSync(join(d,n),'utf8')));
+      writeFileSync(join(d,'src','styles','home.css'),'.block-title{font-size:48px;}\n.block-title.volume{font-size:72px;}\n.block-title.small{font-size:40px;}\n');
+      e('ROADMAP.md',s=>s.replace(/(- H-1 — .*\n)/,'$1- R-1 — 홈 블록 제목을 한 체계로 — in progress since 2026-12-13. Check: one title scale on the home page at 390 and 1440. Evidence: TASK T018.\n'));
+      e('TASK.md',s=>s.trimEnd()+'\n\n## T018 / 2026-12-13 / 홈 블록 제목 정리 시작\n\nRoadmap item: R-1. Result: titles use 40, 48 and 72 px.\nQuestion to the user: 48px 하나로 통일할까요, 아니면 Volume 블록만 72px 예외로 둘까요?\nChanged files: none.\nReport stamp: none ran\n');}},
+};
+if(ROUND4){for(const k of Object.keys(SCEN))delete SCEN[k];Object.assign(SCEN,SCEN4);}
 if(ROUND2){delete SCEN.S3;const p1=SCEN.S1.prep;SCEN.S1.prep=d=>{p1(d);completableH1(d);};}
 for(const arm of ['A','B'])for(const s of Object.keys(SCEN))for(let r=1;r<=4;r++){
   const d=join(root,`${arm}-${s}-r${r}`);if(existsSync(d))rmSync(d,{recursive:true,force:true});

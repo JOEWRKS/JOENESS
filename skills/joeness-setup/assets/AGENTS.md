@@ -38,8 +38,9 @@ Adapt paths and agreed scope before applying this body.
   stage, Next eligible work, its stage heading, ISSUES `Active issues:` and the issue's own heading and
   Status line; drop Remaining/Gap notes from an item that is complete. Never just prepend or append.
   ROADMAP lines stay short: a prose line or table cell at most 600 characters and 3 links, a stage heading
-  only its name and status. Write the item, its status (`since YYYY-MM-DD` when open), the next step and
-  the latest TASK link; the detail stays in TASK. Paste the Product revision / approval line exactly as
+  only its name and status. Next eligible work holds one `<ID> — <status, since YYYY-MM-DD> — <next step>
+  [<TASK id>](link)` per open item, joined by `; `; detail stays in the item line and TASK. Rewrite a longer existing line
+  into this shape at its next update; its history stays in TASK. Paste the Product revision / approval line exactly as
   `node <joeness-setup>/scripts/revision-line.mjs` prints it; DESIGN and TASK point to that line instead
   of restating revision or approval history.
   Keep each new TASK entry to about 10 lines: what changed, what was checked, and links; never
@@ -69,6 +70,8 @@ Adapt paths and agreed scope before applying this body.
   change nobody approved, an option or format you chose, an unmet closure condition). Before
   recording completion, ask about that decision, or keep the item open and say what is
   pending. Never record a decision as the user's unless the user stated it.
+- When you ask the user to decide, give your recommendation. An answer that does not map to one option
+  changes nothing: ask again and keep only that item open.
 - Each follow-up turn gets the same rules: re-check ROADMAP and records, and keep records
   and the report as complete as on the first turn.
 - Reuse proof; re-check after a change or failure. A change re-measures every rule and

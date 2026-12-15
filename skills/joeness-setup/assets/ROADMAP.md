@@ -4,7 +4,7 @@ Project scope: <approved delivery goal, or direction pending>.
 Product authority: <existing source/section, or undecided>.
 Product revision / approval: <revision and approval status as the product source reports them, with date read (JOEFLOW: approval_status.py definition_revision, approval_status, approved_revision, definition_status; `node <joeness-setup>/scripts/revision-line.mjs` prints this whole line from that JSON, with pending_revisions when unapproved); none if the source has no revision record>.
 Current stage: <stage and status, or direction pending>.
-Next eligible work: <item ID — status (since YYYY-MM-DD) — next step; latest TASK link; blocked dependency if any>.
+Next eligible work: <ID> — <status (since YYYY-MM-DD)> — <next step> [<TASK id>](TASK.md#<anchor>); one per open item, joined by `; `.
 Status words: not started / in progress / verification pending / on hold / complete / removed from scope.
 Line limits: each line or table cell at most 600 characters and 3 links; a stage heading holds only its name and status. Open statuses carry `since YYYY-MM-DD`. Detail lives in TASK; `records-check.mjs` checks these limits.
 
