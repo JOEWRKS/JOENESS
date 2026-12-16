@@ -46,6 +46,7 @@ arguments or unreadable input. JSON output is `joeness.records-check.v1`
 | stamp-streak | warn | 3 `none ran` entries in a row on an open design item (6) |
 | aged-open | warn | an open item (`since` date, or the earliest date on its line) or open issue (heading date) older than 7 days (7) |
 | missing-since | warn | an open item with no `since YYYY-MM-DD` (7) |
+| connection-stale | warn | the AGENTS.md JOENESS-SETUP block lacks connection rules this joeness-setup carries (matched by a fixed phrase per rule, whitespace-insensitive, so path/scope adaptation does not trigger it); names the missing rules. Offer `project-setup.ps1 -Check`, then `-Apply` only after the project approves; never apply unasked. A project with no block gets no finding |
 
 Visual files match `\.(css|scss|sass|less|tsx|jsx|vue|svelte|html?|svg|png|jpe?g|webp|avif|gif|mp4|webm|mov)$`
 in a TASK `Changed files:` (or `Changed:`) line. A design item is one whose ROADMAP line

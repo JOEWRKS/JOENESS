@@ -259,6 +259,10 @@ printer's output, or DESIGN header lines that restate revision history; files ov
 budget and links into records or archives that no longer resolve; rejections without
 an ISSUES row; visual changes with no later verified stamped report; and aged open
 items. It checks record shape and agreement, not prose meaning, approval or visuals.
+It also warns `connection-stale` when the project's JOENESS-SETUP block predates this
+skill and names the missing rules: offer `-Check` then `-Apply` once; apply only with
+the project's approval. A block too old to name records-check never runs it by itself,
+so run the check whenever this skill is used in a connected project.
 
 Budgets: ROADMAP 20 KB, ISSUES 20 KB, TASK 40 KB, DESIGN 80 KB. Over budget, offer once
 per session to move closed history (closed TASK entries, closed issues, complete stages,

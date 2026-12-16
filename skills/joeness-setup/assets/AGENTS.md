@@ -55,6 +55,7 @@ Adapt paths and agreed scope before applying this body.
   Before a handoff and before marking an item complete, run `node <joeness-setup>/scripts/records-check.mjs
   --root . --format text` (add `--complete <item>`; add `--approval <file>` with approval_status.py JSON)
   and fix or report every error; `<joeness-setup>` resolves like `<joedesign>`, to the installed skill.
+  At the start of work, if records-check reports `connection-stale`, offer the user the connection update once.
   An issue stays open until its closure check passes; a workaround is not a fix.
   Questions and "don't record" requests write nothing; no change, no repeat entry. Each
   fact once, linked; keep dated history. Never record credentials or needless

@@ -21,6 +21,22 @@ export const DEFAULTS=Object.freeze({
   visual:'\\.(css|scss|sass|less|tsx|jsx|vue|svelte|html?|svg|png|jpe?g|webp|avif|gif|mp4|webm|mov)$',
   rejectionWords:['별로','거절','이상하','이상해','끊긴','끊겨','싫','아니야','아닌데','되돌려','rejected','reject','don\'t like'],
 });
+// Rules the connection body (assets/AGENTS.md) carries since 2.1.0, each by a phrase that survives the
+// per-project path/scope adaptation. A JOENESS-SETUP block without them predates this joeness-setup.
+export const CONNECTION_RULES=Object.freeze([
+  ['visual change stays open until a verified report','keeps its item open until a later TASK entry'],
+  ['rewrite every line that restates a status','rewrite every line that restates it'],
+  ['short ROADMAP lines (600 chars, 3 links)','ROADMAP lines stay short'],
+  ['Next eligible work shape','Next eligible work holds one'],
+  ['printed revision line','scripts/revision-line.mjs'],
+  ['User verdict and rejection row','User verdict: rejected|corrected'],
+  ['past entries reported, not edited','A suspected rejection in a past entry'],
+  ['file budgets and archives','Budgets: ROADMAP 20KB'],
+  ['run records-check','scripts/records-check.mjs'],
+  ['decision questions carry a recommendation','When you ask the user to decide, give your recommendation'],
+  ['report principle','Reports lead with the conclusion'],
+  ['offer the connection update','connection-stale'],
+]);
 const STATUSES=['verification pending','removed from scope','not started','in progress','on hold','complete'];
 const OPEN=new Set(['verification pending','not started','in progress','on hold']);
 const CLOSED=new Set(['complete','removed from scope']);
@@ -394,6 +410,17 @@ export function check(options){
         if(!anchorCache.get(rel).has(decodeURIComponent(frag).toLowerCase()))add('error','broken-link',n,i+1,`link to ${rel}#${frag} finds no heading`);
       }
     });
+  }
+
+  // 8. connection block: an older JOENESS-SETUP block means the rules above never reach this project's agent
+  {
+    const agents=read('AGENTS.md'),b=agents?.indexOf('<!-- JOENESS-SETUP:BEGIN -->')??-1,e=agents?.indexOf('<!-- JOENESS-SETUP:END -->')??-1;
+    if(b>=0&&e>b){
+      const norm=t=>t.replace(/\s+/g,' '),block=norm(agents.slice(b,e));
+      const missing=CONNECTION_RULES.filter(([,phrase])=>!block.includes(norm(phrase))).map(([name])=>name);
+      if(missing.length)add('warn','connection-stale','AGENTS.md',agents.slice(0,b).split('\n').length,
+        `the JOENESS-SETUP block predates this joeness-setup: ${missing.length} of ${CONNECTION_RULES.length} connection rules are absent (${missing.join('; ')}), so this project's agent does not follow them. Offer the update once: powershell -File <joeness-setup>/scripts/project-setup.ps1 -Check -ProjectPath <root>, then -Apply with the Check values after the project approves; never apply it unasked`,{missing});
+    }
   }
 
   const errors=findings.filter(f=>f.severity==='error').length;

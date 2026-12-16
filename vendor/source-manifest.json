@@ -17,7 +17,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "42a8d0f5ed95e0602660fcf484150dad1d97f68e942e35c2da39585b24ceb666"
+          "sha256": "628fb88429a7c8908bbe6fdfe2a3f057b9c384b86ecc141a96b1cc88ec70b050"
         },
         {
           "path": "agents/openai.yaml",
@@ -25,7 +25,7 @@
         },
         {
           "path": "assets/AGENTS.md",
-          "sha256": "d95c3bc1e35ca40c50bbf0505f6437f195ff28c6878c72d79c2c37b040ccce5b"
+          "sha256": "a849a3e7d0daf86795e39abbe95e54a0bac827a5dc9be5107b3897b24d5e7b88"
         },
         {
           "path": "assets/DESIGN.md",
@@ -97,11 +97,11 @@
         },
         {
           "path": "references/records-check.md",
-          "sha256": "8db34d494a305bebc75025d6465480bb8879dbe3be6ad096bb1fa68a862bc491"
+          "sha256": "03f331f4f4f7520ee2a37bb8dfaa778439f797ec4566e213879c3c1f6dde8520"
         },
         {
           "path": "scripts/records-check.mjs",
-          "sha256": "99c64e1eb62702ee2ccca063693f33488663be626c92963662bd92cb1c7ff179"
+          "sha256": "e84faadb8176594491527a126742db5b2816a485ad52b61ed745bd09e4eb6cca"
         }
       ]
     }

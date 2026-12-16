@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {check} from '../skills/joeness-setup/scripts/records-check.mjs';
+import {check,CONNECTION_RULES} from '../skills/joeness-setup/scripts/records-check.mjs';
 import {revisionLine} from '../skills/joeness-setup/scripts/revision-line.mjs';
 import {writeRecords,APPROVAL,TODAY,stamp,anchor} from '../fixtures/joeness-setup/records-synthetic.mjs';
 // 2.1.0: reproduction tests for the seven JOENESS defects a 2026-12-13 postmortem of a real three-week project found.
@@ -215,4 +215,39 @@ test('connection body, SKILL and templates carry the 2.1.0 record rules',()=>{
   assert.match(read('assets/ROADMAP.md'),/Line limits: each line or table cell at most 600 characters and 3 links/);
   assert.match(read('assets/TASK.md'),/^User verdict: /m);
   assert.match(read('references/records-check.md'),/\| unchecked-visual-change \|/);
+});
+
+// Defect 6 follow-up (2026-12-16): fixing the tool does not update a project's connection block. A block
+// from 2.0.2 (fixtures/joeness-setup/connection-v2.0.2.md, the published asset) must be reported.
+test('connection-stale: a 2.0.2 connection block is reported with its missing rules; the current body, adapted, is not',t=>{
+  const BODY=readFileSync(here('../skills/joeness-setup/assets/AGENTS.md'),'utf8');
+  const OLD=readFileSync(here('../fixtures/joeness-setup/connection-v2.0.2.md'),'utf8');
+  const agents=(d,body)=>writeFileSync(join(d,'AGENTS.md'),'# Project\n\nOwner rule kept outside the block.\n\n<!-- JOENESS-SETUP:BEGIN -->\n'+body+'<!-- JOENESS-SETUP:END -->\n');
+  const stale=r=>r.findings.filter(f=>f.code==='connection-stale');
+  const d=project(t,'after');
+  assert.equal(stale(run(d)).length,0,'no AGENTS.md: no finding');
+  writeFileSync(join(d,'AGENTS.md'),'# Project without a JOENESS block\n');
+  assert.equal(stale(run(d)).length,0,'no block: no finding');
+  agents(d,OLD);
+  const [f]=stale(run(d));
+  assert.ok(f,'2.0.2 block reported');
+  assert.equal(f.severity,'warn');
+  assert.equal(f.line,5);
+  for(const rule of ['run records-check','Next eligible work shape','User verdict and rejection row','offer the connection update'])assert.ok(f.missing.includes(rule),rule);
+  assert.match(f.message,/-Check -ProjectPath <root>, then -Apply with the Check values after the project approves; never apply it unasked/);
+  assert.equal(run(d).errors,0,'a stale block is a warning, not a record error');
+  const cli=spawnSync(process.execPath,[CLI,'--root',d,'--today',TODAY,'--format','text'],{encoding:'utf8'});
+  assert.match(cli.stdout,/warn  connection-stale AGENTS\.md:5 — the JOENESS-SETUP block predates this joeness-setup: 12 of 12/);
+  // adapted current body: tool paths filled in and lines re-wrapped
+  agents(d,BODY.replaceAll('<joedesign>','tools/joedesign').replace(/\n  /g,'\n    ').replace(/ (?=Next eligible work holds one)/,'\n  '));
+  assert.equal(stale(run(d)).length,0,JSON.stringify(stale(run(d))));
+  // one rule removed from an otherwise current block
+  agents(d,BODY.replace(/- When you ask the user to decide[^\n]*\n[^\n]*\n/,''));
+  assert.deepEqual(stale(run(d))[0]?.missing,['decision questions carry a recommendation']);
+});
+
+test('connection-stale: every rule phrase is in the shipped connection body, and the body says to offer the update',()=>{
+  const body=readFileSync(here('../skills/joeness-setup/assets/AGENTS.md'),'utf8').replace(/\s+/g,' ');
+  for(const [name,phrase] of CONNECTION_RULES)assert.ok(body.includes(phrase.replace(/\s+/g,' ')),name);
+  assert.match(body,/At the start of work, if records-check reports `connection-stale`, offer the user the connection update once\./);
 });
