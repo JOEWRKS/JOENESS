@@ -166,10 +166,19 @@ export function check(options){
   if(!files['ROADMAP.md'])add('error','missing-roadmap','ROADMAP.md',0,'ROADMAP.md is missing or empty');
 
   // 4. file budgets
+  // DESIGN's rule table is the live contract, one row per rule: it grows with the product, not with
+  // history, so it is not counted against the budget. Its cells are bounded instead (latest reading only).
+  const ruleTable=t=>{const m=/^##\s+rule coverage\b.*$/im.exec(t);if(!m)return null;const rest=t.slice(m.index+m[0].length);
+    const e=rest.search(/^##\s/m);return {start:m.index,text:t.slice(m.index,m.index+m[0].length+(e<0?rest.length:e))};};
   for(const n of CANON){
     if(files[n]===null)continue;
-    const size=Buffer.byteLength(files[n],'utf8'),budget=o.budgets[n];
-    if(budget&&size>budget)add('error','oversize',n,0,`${n} is ${size} bytes, over its ${budget}-byte budget: move closed history to ${n.replace('.md','-archive.md')} with anchors kept and links repointed (records-check then confirms every link), or record the owner's raised budget in .joeness/records-check.json`,{bytes:size,budget});
+    const table=n==='DESIGN.md'?ruleTable(files[n]):null;
+    const size=Buffer.byteLength(files[n],'utf8')-(table?Buffer.byteLength(table.text,'utf8'):0),budget=o.budgets[n];
+    if(budget&&size>budget)add('error','oversize',n,0,`${n} is ${size} bytes${table?' outside its Rule coverage table':''}, over its ${budget}-byte budget: move closed history to ${n.replace('.md','-archive.md')} with anchors kept and links repointed (records-check then confirms every link), or record the owner's raised budget in .joeness/records-check.json`,{bytes:size,budget});
+    if(table){const base=files[n].slice(0,table.start).split('\n').length;
+      table.text.split('\n').forEach((l,i)=>{if(!/^\|/.test(l)||/^\|\s*-{3}/.test(l))return;
+        const cells=l.split('|').slice(1,-1);const long=cells.findIndex(c=>chars(c.trim())>o.maxLine);
+        if(long>=0)add('warn','rule-cell-long',n,base+i,`Rule coverage row, cell ${long+1}: ${chars(cells[long].trim())} chars (limit ${o.maxLine}): keep the latest reading and its capture here; earlier readings live in the TASK entry the Result links`,{chars:chars(cells[long].trim())});});}
   }
 
   // 1, 2, 3. ROADMAP shape, staleness and the revision line

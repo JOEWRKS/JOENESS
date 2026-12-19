@@ -96,6 +96,21 @@ test('defect 3 - repeated revision facts: commentary on the revision line and a 
   assert.equal(errs(n,'revision-line-mismatch').length,1,'a newer JOEFLOW revision the line has not caught up with (summary text is ignored)');
 });
 
+test('the DESIGN Rule coverage table is not counted against the budget; its long cells warn',t=>{
+  const d=project(t,'after');
+  const design=readFileSync(join(d,'DESIGN.md'),'utf8');
+  const row=r=>`| R${r} rule | rendered check | 390x844 card: check 12 / observed 12 | home | 390x844 | default | none | [T1](TASK.md) |`;
+  const table='\n## Rule coverage\n\n| Rule | Check | Spot check | Layouts | Sizes | States | Unmeasured | Result |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'+Array.from({length:900},(_,i)=>row(i)).join('\n')+'\n';
+  const at=design.search(/^## Rule coverage.*$/m);
+  const body=at<0?design+table:design.slice(0,at)+table.slice(1)+design.slice(at).replace(/^## Rule coverage[\s\S]*?(?=^## |(?![\s\S]))/m,'');
+  writeFileSync(join(d,'DESIGN.md'),body);
+  assert.ok(Buffer.byteLength(body)>80000,'the file itself is over 80 KB');
+  assert.deepEqual(errs(check({root:d,today:TODAY}),'oversize'),[],'a long live rule table alone is not oversize');
+  writeFileSync(join(d,'DESIGN.md'),body.replace('| R5 rule | rendered check | 390x844 card: check 12 / observed 12 |','| R5 rule | rendered check | '+'earlier reading; '.repeat(50)+' |'));
+  const w=check({root:d,today:TODAY}).findings.filter(f=>f.code==='rule-cell-long');
+  assert.equal(w.length,1);assert.equal(w[0].severity,'warn');
+});
+
 test('defect 4 - unbounded files: 113 KB TASK and 329 KB DESIGN fail; a raised budget is a recorded decision; archives keep links',t=>{
   const d=project(t,'after');
   const grow=(name,size)=>{const base=readFileSync(join(d,name),'utf8');let s=base;while(Buffer.byteLength(s)<size)s+='\n'+base.replace(/^#.*$/m,'');writeFileSync(join(d,name),s.slice(0,size));};

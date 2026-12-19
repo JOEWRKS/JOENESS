@@ -17,7 +17,7 @@
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "628fb88429a7c8908bbe6fdfe2a3f057b9c384b86ecc141a96b1cc88ec70b050"
+          "sha256": "f6a7b49f5125e653d0ba695c32ab8bf024b35a12e2d37c007b0f4a67c3795810"
         },
         {
           "path": "agents/openai.yaml",
@@ -97,11 +97,11 @@
         },
         {
           "path": "references/records-check.md",
-          "sha256": "03f331f4f4f7520ee2a37bb8dfaa778439f797ec4566e213879c3c1f6dde8520"
+          "sha256": "50664ee155315f46c4fdd4fb0fc4f2dc1f90ac0fdc73ad5af15eab6746f51aaf"
         },
         {
           "path": "scripts/records-check.mjs",
-          "sha256": "e84faadb8176594491527a126742db5b2816a485ad52b61ed745bd09e4eb6cca"
+          "sha256": "ab9bdd5a9cd3c009eb694877f6b3c27dd1fbc9005e132443a3465d8160021f64"
         }
       ]
     }

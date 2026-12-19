@@ -33,7 +33,8 @@ arguments or unreadable input. JSON output is `joeness.records-check.v1`
 | revision-line-mismatch | error | with `--approval`, the line differs from what the printer makes of that JSON (3) |
 | repeated-history | error | one ROADMAP line or DESIGN header line names more than 3 revisions (3) |
 | design-header-long | error | a DESIGN line above the first `##` over 600 characters (3) |
-| oversize | error | file over budget: ROADMAP 20000, ISSUES 20000, TASK 40000, DESIGN 80000 bytes (4) |
+| oversize | error | file over budget: ROADMAP 20000, ISSUES 20000, TASK 40000, DESIGN 80000 bytes (4); DESIGN's Rule coverage table is not counted |
+| rule-cell-long | warn | a DESIGN Rule coverage cell over 600 chars: keep the latest reading, earlier readings in the linked TASK entry |
 | broken-link | error | a link into a record or archive whose file or heading is gone (4) |
 | rejection-unregistered | error | `User verdict: rejected/corrected` without an ISSUES rejection row linking it (5) |
 | rejection-suspected | warn | rejection words in an entry with no verdict and no row (5; heuristic word list); report it, do not edit the past entry unless the user asks |

@@ -268,7 +268,9 @@ Budgets: ROADMAP 20 KB, ISSUES 20 KB, TASK 40 KB, DESIGN 80 KB. Over budget, off
 per session to move closed history (closed TASK entries, closed issues, complete stages,
 withdrawn or superseded DESIGN revisions whose rules live on in the rule table) into
 `<name>-archive.md` with anchors kept and every link repointed; the check then confirms
-every link resolves. Move after the user agrees; a refusal is the owner's raised budget
+every link resolves. DESIGN's Rule coverage table is the live contract and is not
+counted against the budget; each of its cells keeps only the latest reading (600 chars
+at most, `rule-cell-long`), earlier readings live in the TASK entry its Result links. Move after the user agrees; a refusal is the owner's raised budget
 in `.joeness/records-check.json` (keys: maxLine, maxLinks, maxHeading, maxRevisions,
 ageDays, streak, budgets, visual, rejectionWords), not a silent exception.
 
