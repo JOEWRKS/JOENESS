@@ -1,6 +1,8 @@
 # 변경 이력
 
-## 2.1.0 — 기록 점검과 ATELIER 사후 분석 규칙 (후보, 미게시, 2026-12-13)
+## 2.1.0 — 기록 점검과 ATELIER 사후 분석 규칙 (2026-12-20)
+
+- 게시: 사용자 승인("세 툴 2.1.0 게시 (추천)", 2026-12-20, 부모 세션이 직접 받음) 뒤 태그 `JOENESS-v2.1.0`, GitHub Release, Codex 개인 설치(2.0.2 패키지 `-Remove` → 2.1.0 `-Apply`, 기록 evals/v2.1.0-release-20261220/personal-install.json (부모 세션이 설치 뒤 작성)), Claude Code 클론 fast-forward. 프로젝트 이름 ATELIER는 2.0.2에서 이미 공개되어 그대로 둔다(사용자 결정 "그대로 게시"). 릴리스 노트 [release-notes-v2.1.0.md](../evals/v2.1.0-release-20261220/release-notes-v2.1.0.md).
 
 - 계기: ATELIER 3주 실사용 사후 분석(2026-12-13)의 JOENESS 결함 7가지(다음 할 일이 묻힘, 낡은 머리말·요약, 같은 사실 반복과 손으로 고친 리비전 줄, 끝없이 커지는 파일, ISSUES에 없는 사용자 거절, 스탬프 규율 무너짐, 오래 열린 항목의 나이 신호 없음). 사용자 방향: 알려진 결함을 모두 고치고, 결함마다 재현 시험으로 옛 판 실패·새 판 통과를 보인다. 공개 시험은 같은 결함 모양의 합성 기록(`fixtures/joeness-setup/records-synthetic.mjs`)을 쓰고, 실제 프로젝트 발췌는 공개하지 않고 로컬(`fixtures/joeness-setup/local/`, gitignore)에만 둔다(사용자 결정 2026-12-13). 기록 [evals/atelier-postmortem-20261213/report.md](../evals/atelier-postmortem-20261213/report.md).
 - **바뀐 것**
@@ -9,9 +11,10 @@
   - 보완(2026-12-15): `Next eligible work`는 열린 항목마다 `<ID> — <status, since> — <next step> [link]` 한 부분, `; `로 연결, 세부는 항목 줄과 TASK. 기존의 긴 줄은 다음 갱신 때 이 형태로 다시 쓰고 이력은 TASK에 둔다. records-check `next-shape`가 형태를 잡는다. 사용자에게 결정을 물을 때 추천을 붙이고, 한 선택지로 대응되지 않는 답은 바꾸지 않고 다시 묻는다(그 항목만 열어 둠). 행동 시험은 준비만 했다(`trial/preregistration-round4.md`).
   - 보완(2026-12-16, 결함 6 후속): 도구를 고쳐도 기존 프로젝트의 연결 블록은 그대로라 새 규칙이 닿지 않았다(벤치 사본). records-check가 AGENTS.md의 JOENESS-SETUP 블록에서 2.1.0 연결 규칙 12개를 규칙별 고정 문구로 찾고, 빠지면 `connection-stale` 경고에 빠진 규칙과 갱신 방법(`-Check` → 프로젝트 승인 뒤 `-Apply`)을 적는다. 자동 적용은 없다. 연결 본문에 "작업 시작 시 `connection-stale`이면 갱신을 한 번 제안" 한 줄 추가. 한계: records-check를 모르는 옛 블록의 프로젝트에서는 누군가 이 점검을 돌려야 경고가 나온다.
   - 보완(2026-12-19, ATELIER 벤치): DESIGN 예산 80KB가 지킬 수 없는 기준이었다. 규칙 표 하나(규칙 120행)만 99.5KB라 지난 기록을 다 옮겨도 예산 아래로 내려가지 않았다. 규칙 표는 지금 계약이라 보관할 수 없고, 커지는 이유가 이력이 아니라 규칙 수다. 그래서 DESIGN 예산에서 `## Rule coverage` 표를 빼고 잰다. 대신 표의 칸은 최신 측정만 600자 안에 두고 넘으면 `rule-cell-long` 경고를 낸다(이전 측정은 Result가 가리키는 TASK). ATELIER에서 표 밖 228KB는 지난 리비전 절이라 보관으로 줄일 수 있다.
+  - 보완(2026-12-20, 시험만): release 시험의 "루트에는 설치 표면만" 검사가 로컬 `.claude` 에이전트 폴더(작업 트리 `.claude/worktrees/` 등)를 저장소 파일로 잘못 세던 것을 건너뛰고, `.gitignore`에 `.claude/`를 넣었다. 스킬 파일은 바뀌지 않는다.
   - manifest 22개 파일, `release.version` 2.1.0. 설치기 파일 목록·버전 핀, 테스트 버전 핀, CI에 새 테스트.
 - **확인된 것**: 합성 기록에서 대조군(2.0.2)은 7결함 모두 못 잡고 수정본은 7결함 모두 잡으며 고친 기록은 통과([results.json](../evals/atelier-postmortem-20261213/results.json)); 로컬 실제 기록에서도 7/7(세부는 로컬에만). JOEDESIGN 2.1.0 스탬프 접미사(` none-ran`, ` open N`)와 `--verify` exit 3을 완료 아님으로 처리. 행동 시험 2.0.2 대 2.1.0(1차 24회+맹검 3회, 2차 16회+맹검 1회): S2 거절 등록 0/4 대 4/4(2차에서도 유지), 1차의 과거 기록 메우기 부작용은 2차에서 8/8 사라짐, S1 완료 시 요약 갱신(결함 2)은 3/4 대 4/4로 차이 없음. 완료 항목의 `Gap: none` 오탐도 고침. Node 143/143, PowerShell 5.1 세 시험 통과. [report.md](../evals/atelier-postmortem-20261213/report.md).
-- **확인되지 않은 것**: PowerShell 7(미설치), GitHub Windows CI, 게시.
+- **확인되지 않은 것**: PowerShell 7(미설치), GitHub Windows CI(push 전).
 
 ## 2.0.2 — ROADMAP 리비전 줄 출력 스크립트 (2026-11-26)
 
