@@ -21,7 +21,7 @@ function Assert-BytesEqual([byte[]] $Actual, [byte[]] $Expected, [string] $Messa
 function Assert-ExactNames([string] $Path, [string[]] $Expected, [string] $Message) {
     $actual = @((Get-ChildItem -LiteralPath $Path -Force | Where-Object {
         $_.Name -notin @('.git','.superpowers') -and
-        -not ($Path -eq $RepoRoot -and $_.PSIsContainer -and $_.Name -eq '.worktrees')
+        -not ($Path -eq $RepoRoot -and $_.PSIsContainer -and $_.Name -in @('.worktrees','.claude'))
     } | ForEach-Object { $_.Name }) | Sort-Object -CaseSensitive)
     $wanted = @($Expected | Sort-Object -CaseSensitive)
     Assert-Equal ($actual -join "`n") ($wanted -join "`n") $Message
