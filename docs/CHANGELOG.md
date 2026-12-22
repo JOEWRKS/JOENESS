@@ -1,5 +1,16 @@
 # 변경 이력
 
+## 미게시 초안 — 가벼운 설치 (2026-12-22)
+
+- 게시 전 초안. 버전 번호, 태그, 설치는 바꾸지 않았다(manifest `release.version` 2.1.0 그대로, 해시만 갱신).
+- 계기: 최신 모델에서 하네스 필요성이 줄었는지에 대한 사용자 요청 시험(2026-12-21~22, Claude Opus 5.5, 51회). 규칙이 없어도 가짜 승인 거부, 결정 충돌 알림, 금지 유지, 미확인 사실 표시는 했다. 규칙이 있어야만 남은 것은 코드에 흔적이 없는 결정 이력(시도하고 뺀 선택과 이유)이었다. 922바이트 짧은 판이 지금 판(7.4KB)과 같은 점수를 냈고, "확인 안 한 일을 완료로 적음" 약점은 완료 규칙 한 줄로 0/3 → 6/6이 됐다.
+- **바뀐 것**
+  - 새 `assets/light/AGENTS.md`(1,133바이트, 규칙 4개)와 `assets/light/NOTES.md`(제목 7개). SKILL.md `## Light or full setup`: 새 프로젝트·작은 프로젝트는 가벼운 설치가 기본, 단계 관문·JOEFLOW 리비전·JOEDESIGN 스탬프·여러 작업자·NOTES 20KB 초과면 전체 설치. 이미 전체 설치인 프로젝트는 그대로이고, 바꾸려면 승인받는 설정 변경.
+  - `records-check.mjs`: ROADMAP 없이 NOTES.md가 있으면 가벼운 모드(`"mode":"light"`). NOTES 예산 20KB, 가벼운 연결 규칙 4개(`LIGHT_RULES`)의 `connection-stale`, `--complete`는 `complete-needs-roadmap` 오류. 전체 모드 결과는 `"mode":"full"`이 붙는 것 말고 그대로.
+  - `references/usage.md`, `references/records-check.md` 안내. manifest·설치기 파일 목록에 새 파일 2개.
+- **확인된 것**: Node 143/143(변경 전 139), PowerShell 5.1 release·project-setup·install 통과.
+- **확인되지 않은 것**: PowerShell 7, GitHub Windows CI, 큰 기록에서 NOTES 하나가 버티는지, 확인된 일까지 완료를 미루는지, 다른 모델, 기존 전체 설치 프로젝트의 옮기기.
+
 ## 2.1.0 — 기록 점검과 ATELIER 사후 분석 규칙 (2026-12-20)
 
 - 게시: 사용자 승인("세 툴 2.1.0 게시 (추천)", 2026-12-20, 부모 세션이 직접 받음) 뒤 태그 `JOENESS-v2.1.0`, GitHub Release, Codex 개인 설치(2.0.2 패키지 `-Remove` → 2.1.0 `-Apply`, 기록 evals/v2.1.0-release-20261220/personal-install.json (부모 세션이 설치 뒤 작성)), Claude Code 클론 fast-forward. 프로젝트 이름 ATELIER는 2.0.2에서 이미 공개되어 그대로 둔다(사용자 결정 "그대로 게시"). 릴리스 노트 [release-notes-v2.1.0.md](../evals/v2.1.0-release-20261220/release-notes-v2.1.0.md).

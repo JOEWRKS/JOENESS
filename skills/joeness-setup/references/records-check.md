@@ -5,6 +5,11 @@ DESIGN.md (and `*-archive.md` for links) and reports findings. It never writes a
 It checks record shape and agreement between records; it does not judge prose meaning,
 approval, visual quality or whether a check's numbers are true.
 
+A light project (no ROADMAP.md, a non-empty NOTES.md) gets only three checks: the
+NOTES.md budget (20KB), the light connection rules (`connection-stale` names any that
+are absent), and `--complete`, which is an error there (`complete-needs-roadmap`):
+a light project has no items to gate. The result carries `"mode":"light"` (else `"full"`).
+
 ```text
 node <joeness-setup>/scripts/records-check.mjs --root <project> [--today YYYY-MM-DD]
   [--complete <item-id>] [--approval <approval_status.json>] [--joedesign <dir>] [--format json|text]

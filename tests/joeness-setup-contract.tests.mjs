@@ -71,7 +71,7 @@ test('manifest pins exact sole setup skill without global runtime',()=>{
   const skillRoot=fileURLToPath(new URL('../skills/joeness-setup/',import.meta.url));
   const disk=readdirSync(skillRoot,{recursive:true,withFileTypes:true})
     .filter(e=>e.isFile()).map(e=>relative(skillRoot,join(e.parentPath,e.name)).replaceAll('\\','/'));
-  const expected=['SKILL.md','agents/openai.yaml','scripts/project-setup.ps1','scripts/review-gate.mjs','scripts/roadmap-review.mjs','scripts/operation-review.mjs','scripts/impact-review.mjs','scripts/changes-hook.mjs','scripts/revision-line.mjs','scripts/records-check.mjs','references/usage.md','references/records-check.md','references/review-gate.md','references/roadmap-review.md','references/operation-review.md','references/impact-review.md','references/changes-hook.md',...['AGENTS','TASK','ROADMAP','ISSUES','DESIGN'].map(n=>'assets/'+n+'.md')].sort();
+  const expected=['SKILL.md','agents/openai.yaml','scripts/project-setup.ps1','scripts/review-gate.mjs','scripts/roadmap-review.mjs','scripts/operation-review.mjs','scripts/impact-review.mjs','scripts/changes-hook.mjs','scripts/revision-line.mjs','scripts/records-check.mjs','references/usage.md','references/records-check.md','references/review-gate.md','references/roadmap-review.md','references/operation-review.md','references/impact-review.md','references/changes-hook.md',...['AGENTS','TASK','ROADMAP','ISSUES','DESIGN'].map(n=>'assets/'+n+'.md'),'assets/light/AGENTS.md','assets/light/NOTES.md'].sort();
   assert.equal(m.publicSkills[0].files.length,expected.length);
   assert.deepEqual(disk.sort(),expected);
   assert.deepEqual(m.publicSkills[0].files.map(f=>f.path).sort(),expected);
@@ -162,4 +162,16 @@ test('roadmap section and ROADMAP asset name the revision-line printer; the agen
   const roadmap=read('skills/joeness-setup/assets/ROADMAP.md').toString();
   assert.ok(roadmap.includes('`node <joeness-setup>/scripts/revision-line.mjs` prints this whole line'));
   assert.ok(roadmap.includes('definition_status'));
+});
+
+test('light connection body: about a sixth of the full body and carries every light rule phrase', async ()=>{
+  const {LIGHT_RULES}=await import('../skills/joeness-setup/scripts/records-check.mjs');
+  const light=read('skills/joeness-setup/assets/light/AGENTS.md').toString(),full=read('skills/joeness-setup/assets/AGENTS.md').toString();
+  assert.ok(Buffer.byteLength(light)<=1500&&Buffer.byteLength(light)*5<Buffer.byteLength(full),`light ${Buffer.byteLength(light)} bytes`);
+  const norm=t=>t.replace(/\s+/g,' ');
+  for(const [name,phrase] of LIGHT_RULES)assert.ok(norm(light).includes(norm(phrase)),name);
+  const notes=read('skills/joeness-setup/assets/light/NOTES.md').toString();
+  for(const h of ['Current state','Decided by the user','Chosen by the agent','Still undecided','Not verified','Put off or ruled out','Next step'])assert.match(notes,new RegExp('^## '+h,'m'));
+  const skill=read('skills/joeness-setup/SKILL.md').toString();
+  assert.match(skill,/## Light or full setup/);assert.match(skill,/assets\/light\/AGENTS\.md/);
 });

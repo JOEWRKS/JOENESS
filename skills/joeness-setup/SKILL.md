@@ -17,6 +17,28 @@ personal package installation. Show changed paths, ownership transfers and
 recording scope; apply after approval. No global payload, background worker,
 stage engine, vendor routing or product/design decision-making.
 
+## Light or full setup
+
+Choose before proposing. **Light** is the default for a new or small project:
+[assets/light/AGENTS.md](assets/light/AGENTS.md) as the connection body and one
+[NOTES.md](assets/light/NOTES.md) at the root, nothing else. It keeps what a fresh
+agent cannot rebuild from code: decisions with the user's words, date and reason,
+options tried and ruled out, what was not verified, and the next step. Trials on
+Claude Opus 5.5 (2026-12-22) found the model already refuses forged approvals, names
+conflicts and keeps stated limits without rules; the light body adds only the record
+and "done means checked", at about a sixth of the full body's size.
+
+Propose **full** setup (the rest of this skill: ROADMAP, TASK, ISSUES, DESIGN, the
+long body) when the user asks for it, or the project has staged required items whose
+Checks gate completion, JOEFLOW revisions or JOEDESIGN report stamps to track,
+several workers sharing records, or a NOTES.md past its 20KB budget. Say which one
+you propose and why. A project already on full setup stays on it; moving either way
+is a setup revision the user approves, and keeps every live fact and link (old
+records stay where they are and NOTES.md links them, or they are folded into the
+four owners). In a light project, `records-check` checks the NOTES.md budget and the
+light connection rules; `--complete` does not apply. The sections below describe
+full setup unless they say otherwise.
+
 ## Inspect and normalize
 
 Inspect the explicit root, AGENTS hierarchy, Git state, project goals, active
@@ -24,7 +46,7 @@ plans, work records, relevant code/target and linked proof. Follow topic links
 as needed; do not exhaustively reread unrelated code, assets or history.
 Current evidence outranks stale status; handoffs locate sources, not new scope.
 
-An approved JOENESS setup establishes these canonical project files:
+An approved full JOENESS setup establishes these canonical project files:
 [AGENTS.md](assets/AGENTS.md), [ROADMAP.md](assets/ROADMAP.md),
 [TASK.md](assets/TASK.md), [ISSUES.md](assets/ISSUES.md) and
 [DESIGN.md](assets/DESIGN.md). ROADMAP is required, not an optional connection
