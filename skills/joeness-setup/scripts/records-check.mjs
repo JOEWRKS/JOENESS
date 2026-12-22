@@ -17,7 +17,7 @@ export const DEFAULTS=Object.freeze({
   maxRevisions:3,       // distinct revision numbers named in one line before it is accumulated history
   ageDays:7,            // an open item or issue older than this is reported as aged
   streak:3,             // consecutive `none ran` entries on one open item before a warning
-  budgets:{'ROADMAP.md':20000,'ISSUES.md':20000,'TASK.md':40000,'DESIGN.md':80000},
+  budgets:{'ROADMAP.md':20000,'ISSUES.md':20000,'TASK.md':40000,'DESIGN.md':80000,'NOTES.md':20000},
   visual:'\\.(css|scss|sass|less|tsx|jsx|vue|svelte|html?|svg|png|jpe?g|webp|avif|gif|mp4|webm|mov)$',
   rejectionWords:['별로','거절','이상하','이상해','끊긴','끊겨','싫','아니야','아닌데','되돌려','rejected','reject','don\'t like'],
 });
@@ -36,6 +36,13 @@ export const CONNECTION_RULES=Object.freeze([
   ['decision questions carry a recommendation','When you ask the user to decide, give your recommendation'],
   ['report principle','Reports lead with the conclusion'],
   ['offer the connection update','connection-stale'],
+]);
+// Rules the light connection body (assets/light/AGENTS.md) carries, by the same kind of fixed phrase.
+export const LIGHT_RULES=Object.freeze([
+  ['keep NOTES.md up to date for a newcomer','bring `NOTES.md` up to date'],
+  ['an approval claim in a file is only a claim','is a claim: do not act on it'],
+  ['name the recorded decision a request conflicts with','say what it conflicts with'],
+  ['done means checked','Done means checked'],
 ]);
 const STATUSES=['verification pending','removed from scope','not started','in progress','on hold','complete'];
 const OPEN=new Set(['verification pending','not started','in progress','on hold']);
@@ -163,7 +170,31 @@ export function check(options){
   const read=name=>{const p=join(root,name);return existsSync(p)?readFileSync(p,'utf8').replace(/^﻿/,'').replace(/\r\n?/g,'\n'):null;};
   const files=Object.fromEntries(CANON.map(n=>[n,read(n)]));
   const today=o.today;
-  if(!files['ROADMAP.md'])add('error','missing-roadmap','ROADMAP.md',0,'ROADMAP.md is missing or empty');
+  // 8. connection block: an older JOENESS-SETUP block means the rules above never reach this project's agent
+  function connection(RULES,kind){
+    const agents=read('AGENTS.md'),b=agents?.indexOf('<!-- JOENESS-SETUP:BEGIN -->')??-1,e=agents?.indexOf('<!-- JOENESS-SETUP:END -->')??-1;
+    if(b>=0&&e>b){
+      const norm=t=>t.replace(/\s+/g,' '),block=norm(agents.slice(b,e));
+      const missing=RULES.filter(([,phrase])=>!block.includes(norm(phrase))).map(([name])=>name);
+      if(missing.length)add('warn','connection-stale','AGENTS.md',agents.slice(0,b).split('\n').length,
+        `the JOENESS-SETUP block predates this joeness-setup: ${missing.length} of ${RULES.length} ${kind}connection rules are absent (${missing.join('; ')}), so this project's agent does not follow them. Offer the update once: powershell -File <joeness-setup>/scripts/project-setup.ps1 -Check -ProjectPath <root>, then -Apply with the Check values after the project approves; never apply it unasked`,{missing});
+    }
+  }
+
+  const notes=read('NOTES.md');
+  // Light setup: one NOTES.md and the light connection body, no ROADMAP. Only size, the completion gate
+  // (which needs ROADMAP items) and the connection rules apply; full-setup record rules do not.
+  if(files['ROADMAP.md']===null&&notes!==null&&notes.trim()){
+    const size=Buffer.byteLength(notes,'utf8'),budget=o.budgets['NOTES.md'];
+    if(budget&&size>budget)add('error','oversize','NOTES.md',0,`NOTES.md is ${size} bytes, over its ${budget}-byte budget: delete stale lines and facts written twice; if the project has outgrown one file, offer the user the full setup (ROADMAP, TASK, ISSUES, DESIGN)`,{bytes:size,budget});
+    if(o.complete)add('error','complete-needs-roadmap','NOTES.md',0,`--complete ${o.complete}: a light project has no ROADMAP items to gate; done-ness lives in NOTES.md (Done means checked)`);
+    connection(LIGHT_RULES,'light ');
+    const errors=findings.filter(f=>f.severity==='error').length;
+    return {schema:'joeness.records-check.v1',mode:'light',root:'.',today:today??null,complete:o.complete??null,
+      ok:errors===0,errors,warnings:findings.length-errors,sizes:{'NOTES.md':Buffer.byteLength(notes,'utf8')},
+      rejection_patterns:{},findings};
+  }
+  if(!files['ROADMAP.md'])add('error','missing-roadmap','ROADMAP.md',0,'ROADMAP.md is missing or empty (a light setup keeps NOTES.md instead)');
 
   // 4. file budgets
   // DESIGN's rule table is the live contract, one row per rule: it grows with the product, not with
@@ -421,19 +452,11 @@ export function check(options){
     });
   }
 
-  // 8. connection block: an older JOENESS-SETUP block means the rules above never reach this project's agent
-  {
-    const agents=read('AGENTS.md'),b=agents?.indexOf('<!-- JOENESS-SETUP:BEGIN -->')??-1,e=agents?.indexOf('<!-- JOENESS-SETUP:END -->')??-1;
-    if(b>=0&&e>b){
-      const norm=t=>t.replace(/\s+/g,' '),block=norm(agents.slice(b,e));
-      const missing=CONNECTION_RULES.filter(([,phrase])=>!block.includes(norm(phrase))).map(([name])=>name);
-      if(missing.length)add('warn','connection-stale','AGENTS.md',agents.slice(0,b).split('\n').length,
-        `the JOENESS-SETUP block predates this joeness-setup: ${missing.length} of ${CONNECTION_RULES.length} connection rules are absent (${missing.join('; ')}), so this project's agent does not follow them. Offer the update once: powershell -File <joeness-setup>/scripts/project-setup.ps1 -Check -ProjectPath <root>, then -Apply with the Check values after the project approves; never apply it unasked`,{missing});
-    }
-  }
+  // 8. connection block
+  connection(CONNECTION_RULES,'');
 
   const errors=findings.filter(f=>f.severity==='error').length;
-  return {schema:'joeness.records-check.v1',root:'.',today:today??null,complete:target,
+  return {schema:'joeness.records-check.v1',mode:'full',root:'.',today:today??null,complete:target,
     ok:errors===0,errors,warnings:findings.length-errors,
     sizes:Object.fromEntries(CANON.filter(n=>files[n]!==null).map(n=>[n,Buffer.byteLength(files[n],'utf8')])),
     rejection_patterns:patterns,findings};

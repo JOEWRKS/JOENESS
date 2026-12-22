@@ -266,3 +266,35 @@ test('connection-stale: every rule phrase is in the shipped connection body, and
   for(const [name,phrase] of CONNECTION_RULES)assert.ok(body.includes(phrase.replace(/\s+/g,' ')),name);
   assert.match(body,/At the start of work, if records-check reports `connection-stale`, offer the user the connection update once\./);
 });
+
+// Light setup (draft after 2.1.0): one NOTES.md and the light connection body, no ROADMAP.
+import {LIGHT_RULES} from '../skills/joeness-setup/scripts/records-check.mjs';
+const LIGHT=here('../skills/joeness-setup/assets/light');
+function lightProject(t,{notes=readFileSync(join(LIGHT,'NOTES.md'),'utf8'),body=readFileSync(join(LIGHT,'AGENTS.md'),'utf8')}={}){
+  const d=mkdtempSync(join(tmpdir(),'joeness-light-'));t.after(()=>rmSync(d,{recursive:true,force:true}));
+  writeFileSync(join(d,'NOTES.md'),notes);
+  writeFileSync(join(d,'AGENTS.md'),`# Rules\n\n<!-- JOENESS-SETUP:BEGIN -->\n${body}<!-- JOENESS-SETUP:END -->\n`);
+  return d;
+}
+test('light setup: the template NOTES.md and light body pass with no ROADMAP error',t=>{
+  const r=run(lightProject(t));
+  assert.equal(r.mode,'light');assert.equal(r.errors,0,JSON.stringify(r.findings));assert.equal(r.warnings,0,JSON.stringify(r.findings));
+});
+test('light setup: NOTES.md over 20KB is an error; --complete is an error; a stale light body warns',t=>{
+  const big=run(lightProject(t,{notes:'# Notes\n'+'- a line of repeated history\n'.repeat(900)}));
+  assert.equal(errs(big,'oversize').length,1);
+  assert.equal(errs(run(lightProject(t),{complete:'X-1'}),'complete-needs-roadmap').length,1);
+  const stale=run(lightProject(t,{body:'- Keep notes.\n'}));
+  assert.equal(warns(stale,'connection-stale').length,1);
+  assert.match(warns(stale,'connection-stale')[0].message,new RegExp(`${LIGHT_RULES.length} of ${LIGHT_RULES.length} light connection rules`));
+});
+test('light setup: a project with ROADMAP.md stays full even if it has NOTES.md; neither file is still missing-roadmap',t=>{
+  const d=project(t,'after');writeFileSync(join(d,'NOTES.md'),'# Notes\n');
+  assert.equal(run(d).mode,'full');assert.equal(run(d).errors,0);
+  const e=mkdtempSync(join(tmpdir(),'joeness-empty-'));t.after(()=>rmSync(e,{recursive:true,force:true}));
+  assert.equal(errs(run(e),'missing-roadmap').length,1);
+});
+test('light setup: an empty ROADMAP.md beside NOTES.md stays a full project with missing-roadmap',t=>{
+  const d=lightProject(t);writeFileSync(join(d,'ROADMAP.md'),'');
+  const r=run(d);assert.equal(r.mode,'full');assert.equal(errs(r,'missing-roadmap').length,1);
+});
