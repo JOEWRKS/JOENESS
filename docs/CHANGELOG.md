@@ -8,8 +8,8 @@
   - 새 `assets/light/AGENTS.md`(1,133바이트, 규칙 4개)와 `assets/light/NOTES.md`(제목 7개). SKILL.md `## Light or full setup`: 새 프로젝트·작은 프로젝트는 가벼운 설치가 기본, 단계 관문·JOEFLOW 리비전·JOEDESIGN 스탬프·여러 작업자·NOTES 20KB 초과면 전체 설치. 이미 전체 설치인 프로젝트는 그대로이고, 바꾸려면 승인받는 설정 변경.
   - `records-check.mjs`: ROADMAP 없이 NOTES.md가 있으면 가벼운 모드(`"mode":"light"`). NOTES 예산 20KB, 가벼운 연결 규칙 4개(`LIGHT_RULES`)의 `connection-stale`, `--complete`는 `complete-needs-roadmap` 오류. 전체 모드 결과는 `"mode":"full"`이 붙는 것 말고 그대로.
   - `references/usage.md`, `references/records-check.md` 안내. manifest·설치기 파일 목록에 새 파일 2개.
-- **확인된 것**: Node 143/143(변경 전 139), PowerShell 5.1 release·project-setup·install 통과.
-- **확인되지 않은 것**: PowerShell 7, GitHub Windows CI, 큰 기록에서 NOTES 하나가 버티는지, 확인된 일까지 완료를 미루는지, 다른 모델, 기존 전체 설치 프로젝트의 옮기기.
+- **확인된 것**: Node 143/143(변경 전 139), PowerShell 5.1 release·project-setup·install 통과. 행동 시험(Opus 5.5): 사용자가 범위에서 빼거나 끝났다고 한 일을 그대로 적음 5/6(1회는 화면 미확인을 이유로 저장 완료를 미룸), 다른 주제 줄을 섞어 16KB로 키운 NOTES에서 인수인계 12/12 ×3.
+- **확인되지 않은 것**: PowerShell 7, GitHub Windows CI, 같은 주제의 낡은 결정이 쌓인 실제 크기 기록, 다른 모델, 기존 전체 설치 프로젝트의 옮기기. 시험 중 1회는 묻지 않고 안 쓰는 파일을 지웠다(규칙 밖 부작용).
 
 ## 2.1.0 — 기록 점검과 ATELIER 사후 분석 규칙 (2026-12-20)
 
