@@ -34,7 +34,7 @@ arguments or unreadable input. JSON output is `joeness.records-check.v1`
 | next-shape | error | `Next eligible work:` is not one `<ID> — <status> — <next step> [link]` per open item joined by `; ` (a part with no item ID, or more than one link for an item) (1) |
 | issues-active-mismatch | error | `Active issues:` differs from the open and mitigated entries (2) |
 | issue-status-conflict | error | an issue heading and its Status line disagree (2) |
-| revision-line-shape | error | the Product revision / approval line is not revision-line.mjs output (3) |
+| revision-line-shape | error | the Product revision / approval line is not revision-line.mjs output (3); a plain `none`, with an optional short note in parentheses, is accepted when the project has no `product-definition/*/state.json` |
 | revision-line-mismatch | error | with `--approval`, the line differs from what the printer makes of that JSON (3) |
 | repeated-history | error | one ROADMAP line or DESIGN header line names more than 3 revisions (3) |
 | design-header-long | error | a DESIGN line above the first `##` over 600 characters (3) |

@@ -4,7 +4,7 @@
 // Rules come from the ATELIER postmortem (2026-12-13): buried next action, stale headers, repeated facts,
 // unbounded files, unregistered user rejections, stamp drift and unaged open items. It checks record shape
 // and cross-record agreement only; it does not judge prose meaning, approval or visual quality.
-import {readFileSync,existsSync,statSync,realpathSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync,statSync,realpathSync} from 'node:fs';
 import {resolve,relative,isAbsolute,sep,basename,join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -162,6 +162,12 @@ function issueModel(text){
 }
 
 // --- checker --------------------------------------------------------------------------------------
+// the first JOEFLOW record of the project, as a path relative to its root
+function joeflowState(root){
+  const base=join(root,'product-definition');
+  try{for(const d of readdirSync(base,{withFileTypes:true}))if(d.isDirectory()&&existsSync(join(base,d.name,'state.json')))return `product-definition/${d.name}/state.json`;}catch{}
+  return null;
+}
 export function check(options){
   const o={...DEFAULTS,...options,budgets:{...DEFAULTS.budgets,...(options.budgets||{})}};
   const root=realpathSync(o.root);
@@ -295,7 +301,9 @@ export function check(options){
     const line=lines[revIdx];
     const shape=/^Product revision \/ approval: (?:none|definition_revision \d+, approval_status [A-Za-z0-9_.-]+, approved_revision [A-Za-z0-9_.-]+, definition_status [A-Za-z0-9_.-]+) \(`approval_status\.py`, (?:pending_revisions [\d/-]+, )?read (20\d\d-\d\d-\d\d)\)\.$/;
     const m=line.match(shape);
-    if(!m)add('error','revision-line-shape','ROADMAP.md',revIdx+1,'the Product revision / approval line is not the revision-line.mjs output: paste the printed line as is; decisions and history belong in TASK and the product source');
+    // 2.2.0: a project without a JOEFLOW record has nothing to print; the plain `none` SKILL.md asks for is right there.
+    const record=joeflowState(root),plain=/^Product revision \/ approval: (?:none|없음)(?: \([^()]{1,120}\))?\.?\s*$/i.test(line);
+    if(!m&&!(plain&&!record))add('error','revision-line-shape','ROADMAP.md',revIdx+1,plain?`the line says none but ${record} exists: paste the revision-line.mjs output for it`:'the Product revision / approval line is not the revision-line.mjs output: paste the printed line as is (or `none` when the product source keeps no revisions); decisions and history belong in TASK and the product source');
     if(o.approval){
       try{const expected=revisionLine(o.approval,m?m[1]:(today??'1970-01-01'));
         if(line!==expected)add('error','revision-line-mismatch','ROADMAP.md',revIdx+1,`the line differs from approval_status.py now: expected "${expected}"`,{expected});}

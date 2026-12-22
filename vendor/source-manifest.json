@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "release": {
     "name": "JOENESS",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "entrypoint": "JOENESS.ps1"
   },
   "target": {
@@ -97,11 +97,11 @@
         },
         {
           "path": "references/records-check.md",
-          "sha256": "99954f00697c9d4c2d58fc5a9c1d28b380fad8d6b09fda3b677954ff0aa841a7"
+          "sha256": "80fbc8c932cec9b07f11619eaf1f4894c893491e09286b7896a4191390766110"
         },
         {
           "path": "scripts/records-check.mjs",
-          "sha256": "03446c0fca19482bd7cb7f12df238bc9399ae8ccc967f69d052958a76cf30c3d"
+          "sha256": "8e68a3bd1d9e8023709496cc916f78931d5fcc56fa11e5edc553d88b5a96fd92"
         },
         {
           "path": "assets/light/AGENTS.md",

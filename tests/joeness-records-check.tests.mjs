@@ -96,6 +96,18 @@ test('defect 3 - repeated revision facts: commentary on the revision line and a 
   assert.equal(errs(n,'revision-line-mismatch').length,1,'a newer JOEFLOW revision the line has not caught up with (summary text is ignored)');
 });
 
+test('2.2.0 - a project without a JOEFLOW record may say `none` on the revision line; one with a record may not',t=>{
+  const d=project(t,'after');
+  const set=v=>edit(d,'ROADMAP.md',s=>s.replace(/^Product revision \/ approval: .*$/m,'Product revision / approval: '+v));
+  rmSync(join(d,'product-definition'),{recursive:true,force:true});
+  for(const v of ['none','none.','없음','none (PRODUCT.md keeps no revisions, read 2026-12-22).']){set(v);assert.deepEqual(errs(run(d),'revision-line-shape'),[],v);}
+  for(const v of ['none yet, approved by the user on 12-01','approved','none (a) (b)']){set(v);assert.equal(errs(run(d),'revision-line-shape').length,1,v);}
+  set('none');
+  assert.equal(errs(run(d,{approval:APPROVAL}),'revision-line-mismatch').length,1,'with JOEFLOW output at hand the line must be its output');
+  mkdirSync(join(d,'product-definition','shop'),{recursive:true});writeFileSync(join(d,'product-definition','shop','state.json'),'{}');
+  assert.match(errs(run(d),'revision-line-shape')[0].message,/says none but product-definition\/shop\/state\.json exists/);
+});
+
 test('the DESIGN Rule coverage table is not counted against the budget; its long cells warn',t=>{
   const d=project(t,'after');
   const design=readFileSync(join(d,'DESIGN.md'),'utf8');
