@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-22",
+  "approval": "둘 다 진행, then 마저 게시 after the checks (user, said directly to the session)",
+  "release": {"tag": "JOENESS-v2.2.0", "commit": "ac443c5", "url": "https://github.com/JOEWRKS/JOENESS/releases/tag/JOENESS-v2.2.0"},
+  "codex": {
+    "before": {"check": "current", "installedRelease": "2.1.0"},
+    "backup": "<HOME>/.codex-install-backups/joeness-v220-20261222 (skill folder + joeness-skills-state.json, diff -r empty)",
+    "steps": ["2.1.0 package (git archive JOENESS-v2.1.0) -Remove: removed", "2.2.0 -Check: ready", "2.2.0 -Apply: current", "2.2.0 -Check: current"],
+    "after": {"installedRelease": "2.2.0", "files": 24, "manifestSha256": "f4be6eb2b3365e9d6c9ac5c9ffbe30a4ae63791afefe77ed867de512b6f9ef24"},
+    "untouched": {"<HOME>/.codex/AGENTS.md": "sha256 unchanged", "<HOME>/.codex/config.toml": "sha256 unchanged"}
+  },
+  "claudeCode": {"clone": ".local/joe-latest-20261029/JOENESS", "fastForwardTo": "ac443c5", "manifestReleaseVersion": "2.2.0"}
+}
