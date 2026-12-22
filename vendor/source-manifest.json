@@ -45,7 +45,7 @@
         },
         {
           "path": "references/usage.md",
-          "sha256": "cc43c91161d7f3e1dd67748a676a33b215389c6b4e080b92605a8794fe56c36b"
+          "sha256": "fb0eba3d186f8ecbdc2bc96d7e5d5697773f9f67086728905689660524230781"
         },
         {
           "path": "scripts/project-setup.ps1",
