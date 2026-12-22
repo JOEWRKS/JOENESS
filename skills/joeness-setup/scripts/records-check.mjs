@@ -184,7 +184,7 @@ export function check(options){
   const notes=read('NOTES.md');
   // Light setup: one NOTES.md and the light connection body, no ROADMAP. Only size, the completion gate
   // (which needs ROADMAP items) and the connection rules apply; full-setup record rules do not.
-  if(!files['ROADMAP.md']&&notes!==null&&notes.trim()){
+  if(files['ROADMAP.md']===null&&notes!==null&&notes.trim()){
     const size=Buffer.byteLength(notes,'utf8'),budget=o.budgets['NOTES.md'];
     if(budget&&size>budget)add('error','oversize','NOTES.md',0,`NOTES.md is ${size} bytes, over its ${budget}-byte budget: delete stale lines and facts written twice; if the project has outgrown one file, offer the user the full setup (ROADMAP, TASK, ISSUES, DESIGN)`,{bytes:size,budget});
     if(o.complete)add('error','complete-needs-roadmap','NOTES.md',0,`--complete ${o.complete}: a light project has no ROADMAP items to gate; done-ness lives in NOTES.md (Done means checked)`);

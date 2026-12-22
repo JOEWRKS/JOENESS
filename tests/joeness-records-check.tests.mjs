@@ -294,3 +294,7 @@ test('light setup: a project with ROADMAP.md stays full even if it has NOTES.md;
   const e=mkdtempSync(join(tmpdir(),'joeness-empty-'));t.after(()=>rmSync(e,{recursive:true,force:true}));
   assert.equal(errs(run(e),'missing-roadmap').length,1);
 });
+test('light setup: an empty ROADMAP.md beside NOTES.md stays a full project with missing-roadmap',t=>{
+  const d=lightProject(t);writeFileSync(join(d,'ROADMAP.md'),'');
+  const r=run(d);assert.equal(r.mode,'full');assert.equal(errs(r,'missing-roadmap').length,1);
+});

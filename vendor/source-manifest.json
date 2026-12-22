@@ -101,7 +101,7 @@
         },
         {
           "path": "scripts/records-check.mjs",
-          "sha256": "ed746e08a46218842da6450dace72a4812dea15eb54181538ff358db79057cfb"
+          "sha256": "03446c0fca19482bd7cb7f12df238bc9399ae8ccc967f69d052958a76cf30c3d"
         },
         {
           "path": "assets/light/AGENTS.md",
